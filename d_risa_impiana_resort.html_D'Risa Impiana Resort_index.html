@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>D'Risa Impiana Resort - Katalog & Tempahan Mudah Alih</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #121212;
+        }
+        /* Custom Scrollbar for room selector and sliders */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Custom bottom nav active styling transition */
+        .nav-item-active {
+            color: #f97316;
+            transform: translateY(-4px);
+        }
+    </style>
+</head>
+<body class="text-stone-100 flex justify-center items-stretch min-h-screen">
+
+    <!-- Container utama yang mengehadkan saiz kepada standard telefon pintar untuk paparan desktop yang kemas -->
+    <div class="w-full max-w-md bg-stone-900 flex flex-col justify-between shadow-2xl relative overflow-hidden border-x border-stone-800">
+        
+        <!-- Header Utama -->
+        <header class="bg-gradient-to-r from-orange-800 to-amber-700 px-5 py-4 sticky top-0 z-40 shadow-md">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1 class="text-xl font-extrabold tracking-tight text-white flex items-center gap-2">
+                        <i class="fa-solid fa-hotel text-amber-300"></i>
+                        D'RISA IMPIANA
+                    </h1>
+                    <p class="text-xs text-orange-100 font-medium tracking-widest uppercase">Resort & Santuari Damai</p>
+                </div>
+                <div class="bg-amber-500/20 px-3 py-1 rounded-full border border-amber-400/30">
+                    <span class="text-xs text-amber-200 font-bold flex items-center gap-1">
+                        <i class="fa-solid fa-star text-amber-400"></i> Premium
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <main id="main-content" class="flex-1 overflow-y-auto pb-24 no-scrollbar bg-stone-950">
+            
+            <!-- PAGE 1: UTAMA (HOME) -->
+            <section id="page-home" class="page-section p-4 space-y-6">
+                <!-- Hero Banner -->
+                <div class="relative h-48 rounded-2xl overflow-hidden shadow-lg bg-cover bg-center flex items-end p-4" style="background-image: linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=600&q=80');">
+                    <div class="space-y-1">
+                        <span class="bg-orange-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">Selamat Datang</span>
+                        <h2 class="text-lg font-bold text-white">Percutian Impian Dalam Suasana Kampung Damai</h2>
+                        <p class="text-xs text-stone-300 flex items-center gap-1"><i class="fa-solid fa-location-dot text-red-500"></i> Terokai keunikan resort mesra keluarga kami</p>
+                    </div>
+                </div>
+
+                <!-- Quick Action Buttons -->
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="switchTab('rooms')" class="bg-stone-800 hover:bg-stone-750 p-4 rounded-xl text-left border border-stone-700/60 transition flex flex-col justify-between h-24">
+                        <span class="bg-orange-500/10 p-2 rounded-lg text-orange-400 w-fit">
+                            <i class="fa-solid fa-bed text-lg"></i>
+                        </span>
+                        <span class="font-bold text-sm">Lihat Bilik <i class="fa-solid fa-arrow-right text-xs text-orange-400 ml-1"></i></span>
+                    </button>
+                    <button onclick="switchTab('map')" class="bg-stone-800 hover:bg-stone-750 p-4 rounded-xl text-left border border-stone-700/60 transition flex flex-col justify-between h-24">
+                        <span class="bg-amber-500/10 p-2 rounded-lg text-amber-400 w-fit">
+                            <i class="fa-solid fa-map-location-dot text-lg"></i>
+                        </span>
+                        <span class="font-bold text-sm">Peta Resort <i class="fa-solid fa-arrow-right text-xs text-amber-400 ml-1"></i></span>
+                    </button>
+                </div>
+
+                <!-- Kelebihan Utama Resort -->
+                <div>
+                    <h3 class="text-sm font-bold text-stone-400 uppercase tracking-widest mb-3">Keistimewaan Kami</h3>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div class="bg-stone-900/60 p-3 rounded-xl border border-stone-800 text-center space-y-1">
+                            <i class="fa-solid fa-person-swimming text-xl text-cyan-400"></i>
+                            <p class="text-xs font-bold block">Kolam Mandi</p>
+                        </div>
+                        <div class="bg-stone-900/60 p-3 rounded-xl border border-stone-800 text-center space-y-1">
+                            <i class="fa-solid fa-water text-xl text-blue-400"></i>
+                            <p class="text-xs font-bold block">Tepi Sungai</p>
+                        </div>
+                        <div class="bg-stone-900/60 p-3 rounded-xl border border-stone-800 text-center space-y-1">
+                            <i class="fa-solid fa-bowl-food text-xl text-emerald-400"></i>
+                            <p class="text-xs font-bold block">Cafe & Gazebo</p>
+                        </div>
+                        <div class="bg-stone-900/60 p-3 rounded-xl border border-stone-800 text-center space-y-1">
+                            <i class="fa-solid fa-campground text-xl text-amber-500"></i>
+                            <p class="text-xs font-bold block">Aktiviti Lasak</p>
+                        </div>
+                        <div class="bg-stone-900/60 p-3 rounded-xl border border-stone-800 text-center space-y-1">
+                            <i class="fa-solid fa-mosque text-xl text-indigo-400"></i>
+                            <p class="text-xs font-bold block">Surau Selesa</p>
+                        </div>
+                        <div class="bg-stone-900/60 p-3 rounded-xl border border-stone-800 text-center space-y-1">
+                            <i class="fa-solid fa-seedling text-xl text-yellow-500"></i>
+                            <p class="text-xs font-bold block">Madu Kelulut</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Highlight Promo Room -->
+                <div class="bg-gradient-to-br from-amber-900/40 to-stone-900 p-4 rounded-2xl border border-amber-800/40 space-y-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-extrabold text-amber-400 uppercase tracking-wider">Cadangan Popular</span>
+                        <span class="bg-amber-500 text-stone-950 font-black text-[10px] px-2 py-0.5 rounded-md">DELUXE</span>
+                    </div>
+                    <h4 class="text-base font-bold text-white">Risa 8 Deluxe Room</h4>
+                    <p class="text-xs text-stone-300">Nikmati ruang bilik yang lebih luas, dilengkapi dengan peti ais mini dan set meja santai khas.</p>
+                    <div class="flex justify-between items-center pt-2">
+                        <div>
+                            <span class="text-xs text-stone-400">Mulai dari</span>
+                            <span class="text-lg font-black text-amber-300 block">RM 200 <span class="text-xs font-normal text-stone-400">/malam</span></span>
+                        </div>
+                        <button onclick="openRoomPreview(8)" class="bg-amber-500 hover:bg-amber-600 text-stone-950 px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1 shadow-md shadow-amber-950/40">
+                            Semak Butiran <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 2: KATALOG BILIK (ROOMS) -->
+            <section id="page-rooms" class="page-section p-4 space-y-4 hidden">
+                <div class="space-y-1">
+                    <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-bed text-orange-500"></i> Pilih Penginapan Anda
+                    </h2>
+                    <p class="text-xs text-stone-400">Kami menawarkan pelbagai jenis bilik sesuai untuk keluarga dan pasangan.</p>
+                </div>
+
+                <!-- Category Filters (Horizontal Scroll) -->
+                <div class="flex gap-2 overflow-x-auto no-scrollbar py-1">
+                    <button onclick="filterRooms('all')" class="room-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-orange-600 text-white whitespace-nowrap transition" id="filter-all">
+                        Semua Bilik (13)
+                    </button>
+                    <button onclick="filterRooms('family')" class="room-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-stone-800 text-stone-300 hover:bg-stone-700 whitespace-nowrap transition" id="filter-family">
+                        Family Room
+                    </button>
+                    <button onclick="filterRooms('double')" class="room-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-stone-800 text-stone-300 hover:bg-stone-700 whitespace-nowrap transition" id="filter-double">
+                        Double & Twin Room
+                    </button>
+                    <button onclick="filterRooms('deluxe')" class="room-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-stone-800 text-stone-300 hover:bg-stone-700 whitespace-nowrap transition" id="filter-deluxe">
+                        Deluxe Room
+                    </button>
+                    <button onclick="filterRooms('standard')" class="room-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-stone-800 text-stone-300 hover:bg-stone-700 whitespace-nowrap transition" id="filter-standard">
+                        Standard Room
+                    </button>
+                </div>
+
+                <!-- Dynamic Room Grid List -->
+                <div id="room-list-container" class="space-y-3">
+                    <!-- Dinamik bilik akan dimuatkan dari Javascript -->
+                </div>
+            </section>
+
+            <!-- PAGE 3: PETA RESORT (MAP) -->
+<section id="page-map" class="page-section hidden p-4 space-y-4">
+
+    <!-- Tajuk halaman -->
+    <div class="space-y-1">
+        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-map-location-dot text-amber-500"></i>
+            Peta Interaktif D'Risa
+        </h2>
+
+        <p class="text-xs text-stone-400 leading-relaxed">
+            Ketik pada mana-mana bilik berwarna untuk melihat maklumat lengkap
+            atau membuat tempahan.
+        </p>
+    </div>
+
+    <!-- Bekas luar peta -->
+    <div class="bg-stone-900 border border-stone-800 p-3 rounded-2xl shadow-inner">
+
+        <!-- Peta vertikal -->
+        <div
+            id="resort-map-canvas"
+            class="relative mx-auto overflow-hidden rounded-2xl border border-stone-700 bg-[#f8f7f2] shadow-xl"
+            style="width:100%; max-width:360px; height:680px;"
+        >
+
+            <!-- ======================================== -->
+            <!-- SVG: SUNGAI, JALAN DAN SEMPADAN -->
+            <!-- ======================================== -->
+
+            <svg
+                class="absolute inset-0 w-full h-full pointer-events-none"
+                viewBox="0 0 360 680"
+                preserveAspectRatio="none"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+
+                <!-- Sungai -->
+                <path
+                    d="M -30 72
+                       C 45 58, 115 30, 205 28
+                       C 275 25, 330 40, 395 82"
+                    fill="none"
+                    stroke="#38bdf8"
+                    stroke-width="60"
+                    opacity="0.95"
+                />
+
+                <!-- Corak sungai -->
+                <path
+                    d="M -30 72
+                       C 45 58, 115 30, 205 28
+                       C 275 25, 330 40, 395 82"
+                    fill="none"
+                    stroke="#bae6fd"
+                    stroke-width="4"
+                    stroke-dasharray="12 14"
+                    opacity="0.8"
+                />
+
+                <!-- Jalan utama -->
+                <path
+                    d="M 40 580
+                       C 100 588, 145 555, 170 505
+                       C 205 440, 205 360, 235 285
+                       C 258 230, 284 180, 322 145"
+                    fill="none"
+                    stroke="#e7e5e4"
+                    stroke-width="28"
+                />
+
+                <!-- Garisan tengah jalan -->
+                <path
+                    d="M 40 580
+                       C 100 588, 145 555, 170 505
+                       C 205 440, 205 360, 235 285
+                       C 258 230, 284 180, 322 145"
+                    fill="none"
+                    stroke="#ffffff"
+                    stroke-width="4"
+                    stroke-dasharray="8 10"
+                    opacity="0.8"
+                />
+
+                <!-- Sempadan Flying Fox -->
+                <path
+                    d="M 0 225
+                       L 125 225
+                       Q 140 225 140 205
+                       L 140 82"
+                    fill="none"
+                    stroke="#292524"
+                    stroke-width="3"
+                    stroke-dasharray="8 6"
+                />
+
+                <!-- Sempadan resort kanan -->
+                <path
+                    d="M 360 145
+                       C 328 235, 315 325, 285 420
+                       C 255 520, 210 610, 150 680"
+                    fill="none"
+                    stroke="#292524"
+                    stroke-width="3"
+                    stroke-dasharray="9 7"
+                />
+            </svg>
+
+            <!-- ======================================== -->
+            <!-- SUNGAI -->
+            <!-- ======================================== -->
+
+            <div class="absolute top-[28px] left-[58px] text-sky-950 text-lg font-black italic -rotate-6">
+                River
+            </div>
+
+            <div class="absolute top-[17px] right-[54px] text-sky-950 text-lg font-black italic rotate-3">
+                River
+            </div>
+
+            <!-- ======================================== -->
+            <!-- FLYING FOX -->
+            <!-- ======================================== -->
+
+            <div
+                class="absolute top-[105px] left-[142px]
+                       w-[70px] h-[70px]
+                       bg-rose-200 border border-rose-300
+                       rotate-45 shadow-sm
+                       flex items-center justify-center"
+            >
+                <span class="-rotate-45 text-[10px] leading-tight text-center font-bold text-stone-800">
+                    Flying<br>Fox<br>Area
+                </span>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- DEWAN -->
+            <!-- ======================================== -->
+
+            <div
+                class="absolute top-[105px] right-[23px]
+                       w-[105px] h-[45px]
+                       bg-[#78332d] border border-[#5c2622]
+                       -rotate-[27deg] shadow-md
+                       flex items-center justify-center"
+            >
+                <span class="text-white text-[11px] font-bold">
+                    Dewan
+                </span>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- RISA 6 HINGGA RISA 10 -->
+            <!-- ======================================== -->
+
+            <div
+                class="absolute top-[172px] left-[171px]
+                       rotate-[-45deg] space-y-[2px]"
+            >
+                <button
+                    onclick="openRoomPreview(10)"
+                    class="w-[58px] h-[26px]
+                           bg-amber-700 hover:bg-amber-600
+                           border border-amber-500
+                           text-white text-[9px] font-bold
+                           flex items-center justify-center
+                           transition active:scale-95"
+                >
+                    Risa 10
+                </button>
+
+                <button
+                    onclick="openRoomPreview(9)"
+                    class="w-[58px] h-[26px]
+                           bg-amber-700 hover:bg-amber-600
+                           border border-amber-500
+                           text-white text-[9px] font-bold
+                           flex items-center justify-center
+                           transition active:scale-95"
+                >
+                    Risa 9
+                </button>
+
+                <button
+                    onclick="openRoomPreview(8)"
+                    class="w-[58px] h-[26px]
+                           bg-amber-700 hover:bg-amber-600
+                           border border-amber-500
+                           text-white text-[9px] font-bold
+                           flex items-center justify-center
+                           transition active:scale-95"
+                >
+                    Risa 8
+                </button>
+
+                <button
+                    onclick="openRoomPreview(7)"
+                    class="w-[58px] h-[26px]
+                           bg-orange-700 hover:bg-orange-600
+                           border border-orange-500
+                           text-white text-[9px] font-bold
+                           flex items-center justify-center
+                           transition active:scale-95"
+                >
+                    Risa 7
+                </button>
+
+                <button
+                    onclick="openRoomPreview(6)"
+                    class="w-[58px] h-[26px]
+                           bg-orange-700 hover:bg-orange-600
+                           border border-orange-500
+                           text-white text-[9px] font-bold
+                           flex items-center justify-center
+                           transition active:scale-95"
+                >
+                    Risa 6
+                </button>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- DORM -->
+            <!-- ======================================== -->
+
+            <div class="absolute top-[242px] left-[96px] flex gap-1">
+                <div
+                    class="w-[43px] h-[44px]
+                           bg-purple-500 border border-purple-300
+                           flex flex-col items-center justify-center"
+                >
+                    <span class="text-white text-[9px] font-bold">
+                        Dorm
+                    </span>
+
+                    <span class="text-white text-[9px]">
+                        1
+                    </span>
+                </div>
+
+                <div
+                    class="w-[43px] h-[44px]
+                           bg-purple-500 border border-purple-300
+                           flex flex-col items-center justify-center"
+                >
+                    <span class="text-white text-[9px] font-bold">
+                        Dorm
+                    </span>
+
+                    <span class="text-white text-[9px]">
+                        2
+                    </span>
+                </div>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- RISA 4 DAN RISA 5 -->
+            <!-- ======================================== -->
+
+            <div class="absolute top-[286px] left-[158px] rotate-[31deg] space-y-[2px]">
+
+                <button
+                    onclick="openRoomPreview(5)"
+                    class="w-[49px] h-[25px]
+                           bg-yellow-700 hover:bg-yellow-600
+                           border border-yellow-500
+                           text-white text-[9px] font-bold
+                           flex items-center justify-center
+                           transition active:scale-95"
+                >
+                    Risa 5
+                </button>
+
+                <button
+                    onclick="openRoomPreview(4)"
+                    class="w-[49px] h-[25px]
+                           bg-yellow-700 hover:bg-yellow-600
+                           border border-yellow-500
+                           text-white text-[9px] font-bold
+                           flex items-center justify-center
+                           transition active:scale-95"
+                >
+                    Risa 4
+                </button>
+            </div>
+
+            <!-- Bangunan kecil atas kanan -->
+            <div
+                class="absolute top-[171px] right-[34px]
+                       w-[45px] h-[45px]
+                       bg-lime-500 border border-lime-600
+                       rotate-[25deg]"
+            ></div>
+
+            <!-- ======================================== -->
+            <!-- POKOK BAHAGIAN ATAS -->
+            <!-- ======================================== -->
+
+            <div class="absolute top-[198px] right-[79px] text-2xl">🌳</div>
+            <div class="absolute top-[227px] right-[85px] text-2xl">🌳</div>
+            <div class="absolute top-[256px] right-[91px] text-2xl">🌳</div>
+            <div class="absolute top-[277px] left-[70px] text-2xl">🌳</div>
+            <div class="absolute top-[254px] left-[188px] text-2xl">🌳</div>
+
+            <!-- ======================================== -->
+            <!-- RISA 11 DAN RISA 12 -->
+            <!-- ======================================== -->
+
+            <div class="absolute top-[271px] right-[34px] rotate-[25deg] space-y-[2px]">
+
+                <button
+                    onclick="openRoomPreview(11)"
+                    class="w-[58px] h-[32px]
+                           bg-orange-700 hover:bg-orange-600
+                           border border-orange-500
+                           text-white text-[10px] font-bold
+                           flex items-center justify-center
+                           transition active:scale-95"
+                >
+                    Risa 11
+                </button>
+
+                <button
+                    onclick="openRoomPreview(12)"
+                    class="w-[58px] h-[32px]
+                           bg-orange-700 hover:bg-orange-600
+                           border border-orange-500
+                           text-white text-[10px] font-bold
+                           flex items-center justify-center
+                           transition active:scale-95"
+                >
+                    Risa 12
+                </button>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- TANDAS -->
+            <!-- ======================================== -->
+
+            <div
+                class="absolute top-[338px] right-[47px]
+                       w-[49px] h-[63px]
+                       bg-stone-600 border border-stone-500
+                       rotate-[25deg]
+                       flex items-center justify-center"
+            >
+                <span class="text-white text-[10px] font-bold -rotate-90">
+                    Tandas
+                </span>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- SURAU -->
+            <!-- ======================================== -->
+
+            <div
+                class="absolute top-[329px] left-[98px]
+                       w-[80px] h-[53px]
+                       bg-emerald-700 border border-emerald-800
+                       rotate-[7deg] shadow-md
+                       flex items-center justify-center"
+            >
+                <i class="fa-solid fa-mosque text-emerald-200 mr-1"></i>
+
+                <span class="text-white font-black text-[12px]">
+                    SURAU
+                </span>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- HALAMAN RUMPUT -->
+            <!-- ======================================== -->
+
+            <div
+                class="absolute top-[359px] left-[167px]
+                       w-[119px] h-[63px]
+                       bg-emerald-200/85 border border-emerald-300
+                       rotate-[27deg]
+                       flex items-center justify-center"
+            >
+                <span class="text-emerald-950 text-[12px] font-black text-center">
+                    Halaman<br>Rumput
+                </span>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- POKOK SEBELAH KIRI -->
+            <!-- ======================================== -->
+
+            <div class="absolute top-[245px] left-[20px] text-3xl">🌳</div>
+            <div class="absolute top-[285px] left-[20px] text-3xl">🌳</div>
+            <div class="absolute top-[325px] left-[20px] text-3xl">🌳</div>
+
+            <!-- ======================================== -->
+            <!-- GAZEBO -->
+            <!-- ======================================== -->
+
+            <div
+                class="absolute top-[376px] left-[67px]
+                       w-[37px] h-[98px]
+                       bg-orange-300 border border-orange-400
+                       rotate-[7deg]
+                       flex items-center justify-center"
+            >
+                <span class="text-stone-900 text-[10px] font-bold -rotate-90">
+                    Gazebo
+                </span>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- KOLAM -->
+            <!-- ======================================== -->
+
+            <div
+                class="absolute top-[380px] left-[98px]
+                       w-[79px] h-[106px]
+                       bg-blue-500 border-[7px] border-blue-500
+                       rotate-[7deg] shadow-md
+                       flex items-center justify-center"
+            >
+                <div
+                    class="w-full h-full
+                           bg-sky-200 border border-sky-100
+                           flex items-center justify-center overflow-hidden"
+                    style="
+                        background-image:
+                        repeating-radial-gradient(
+                            circle at 20% 30%,
+                            #bae6fd 0px,
+                            #bae6fd 8px,
+                            #7dd3fc 10px,
+                            #7dd3fc 17px
+                        );
+                    "
+                >
+                    <span class="text-sky-950 font-black text-sm -rotate-90">
+                        KOLAM
+                    </span>
+                </div>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- RISA 1, RISA 2 DAN RISA 3 -->
+            <!-- ======================================== -->
+
+            <div class="absolute top-[421px] left-[188px] rotate-[30deg] flex">
+
+                <button
+                    onclick="openRoomPreview(3)"
+                    class="w-[32px] h-[44px]
+                           bg-orange-700 hover:bg-orange-600
+                           border border-orange-500
+                           text-white text-[9px] font-bold
+                           flex items-center justify-center
+                           transition active:scale-95"
+                >
+                    <span class="-rotate-90 whitespace-nowrap">
+                        Risa 3
+                    </span>
+                </button>
+
+                <button
+                    onclick="openRoomPreview(2)"
+                    class="w-[32px] h-[44px]
+                           bg-orange-700 hover:bg-orange-600
+                           border border-orange-500
+                           text-white text-[9px] font-bold
+                           flex items-center justify-center
+                           transition active:scale-95"
+                >
+                    <span class="-rotate-90 whitespace-nowrap">
+                        Risa 2
+                    </span>
+                </button>
+
+                <button
+                    onclick="openRoomPreview(1)"
+                    class="w-[32px] h-[44px]
+                           bg-orange-700 hover:bg-orange-600
+                           border border-orange-500
+                           text-white text-[9px] font-bold
+                           flex items-center justify-center
+                           transition active:scale-95"
+                >
+                    <span class="-rotate-90 whitespace-nowrap">
+                        Risa 1
+                    </span>
+                </button>
+            </div>
+
+            <!-- ======================================== -->
+            <!-- CAFE -->
+            <!-- ======================================== -->
+
+            <div
+                class="absolute top-[485px] left-[89px]
+                       w-[81px] h-[58px]
+                       bg-orange-600 border border-orange-700
+                       rotate-[-43deg] shadow-md
+                       flex items-center justify-center"
+            >
+                <i class="fa-solid fa-mug-saucer text-orange-200 mr-1"></i>
+
+                <span class="text-white text-[11px] font-bold">
+                    CAFE
+                </span>
+            </div>
+
+            <div
+                class="absolute top-[515px] left-[86px]
+                       w-[37px] h-[46px]
+                       bg-orange-400 rotate-[-43deg]"
+            ></div>
+
+            <!-- ======================================== -->
+            <!-- STOR -->
+            <!-- ======================================== -->
+
+            <div
+                class="absolute top-[478px] left-[195px]
+                       w-[45px] h-[45px]
+                       bg-orange-200 border border-orange-300
+                       rotate-[43deg]
+                       flex items-center justify-center"
+            >
+                <span class="-rotate-[43deg] text-[10px] font-bold text-stone-900">
+                    Stor
+                </span>
+            </div>
+
+            <!-- Pokok kecil -->
+            <div class="absolute top-[456px] left-[222px] text-2xl">
+                🌳
+            </div>
+
+            <!-- ======================================== -->
+            <!-- MADU KELULUT -->
+            <!-- ======================================== -->
+
+            <div
+                class="absolute top-[536px] left-[143px]
+                       w-[72px] h-[72px]
+                       bg-emerald-300 border border-emerald-400
+                       rotate-[43deg]
+                       flex items-center justify-center"
+            >
+                <span class="-rotate-[43deg] text-[11px] leading-tight text-center font-bold text-emerald-950">
+                    Madu<br>Kelulut
+                </span>
+            </div>
+
+            <!-- Bangunan bawah -->
+            <div
+                class="absolute top-[590px] left-[93px]
+                       w-[78px] h-[64px]
+                       bg-rose-300 border border-rose-400
+                       rotate-[-28deg]"
+            ></div>
+
+            <!-- ======================================== -->
+            <!-- RISA 13 -->
+            <!-- ======================================== -->
+
+            <button
+                onclick="openRoomPreview(13)"
+                class="absolute top-[635px] left-[67px]
+                       w-[57px] h-[49px]
+                       bg-orange-700 hover:bg-orange-600
+                       border border-orange-500
+                       rotate-[-28deg]
+                       text-white text-[11px] font-bold
+                       flex flex-col items-center justify-center
+                       transition active:scale-95"
+            >
+                <span class="text-[8px] font-normal opacity-80">
+                    RISA
+                </span>
+
+                <span>
+                    13
+                </span>
+            </button>
+
+            <!-- ======================================== -->
+            <!-- GERBANG MASUK -->
+            <!-- ======================================== -->
+
+            <div class="absolute top-[560px] left-[15px] flex flex-col items-center">
+
+                <div
+                    class="w-[22px] h-[47px]
+                           rounded-full
+                           bg-orange-500 border border-orange-600"
+                ></div>
+
+                <span
+                    class="absolute top-[8px] -left-[67px]
+                           text-[10px] font-bold text-stone-800
+                           -rotate-90 whitespace-nowrap"
+                >
+                    Pintu Gerbang Masuk
+                </span>
+            </div>
+
+            <!-- Pokok bawah -->
+            <div class="absolute top-[527px] left-[12px] text-2xl">🌳</div>
+            <div class="absolute top-[602px] left-[34px] text-3xl">🌳</div>
+
+            <!-- ======================================== -->
+            <!-- TAJUK PETA -->
+            <!-- ======================================== -->
+
+            <div class="absolute right-[16px] bottom-[68px] text-right text-stone-800">
+                <p class="font-black text-lg leading-none">
+                    Map
+                </p>
+
+                <p class="font-black text-lg leading-tight">
+                    D’Risa Impiana
+                </p>
+
+                <p class="font-black text-lg leading-none">
+                    Resort
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ======================================== -->
+    <!-- PETUNJUK BILIK -->
+    <!-- ======================================== -->
+
+    <div class="bg-stone-900 border border-stone-800 rounded-xl p-4 space-y-3">
+
+        <h3 class="text-xs font-bold text-stone-400 uppercase tracking-widest flex items-center gap-2">
+            <i class="fa-solid fa-list text-amber-500"></i>
+            Petunjuk Bilik
+        </h3>
+
+        <div class="grid grid-cols-1 gap-2 text-[11px] text-stone-300">
+
+            <div class="flex items-center gap-2">
+                <span class="w-4 h-3 bg-orange-700 border border-orange-500 rounded-sm"></span>
+
+                <span>
+                    RM160 — Family, Twin atau Deluxe
+                </span>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <span class="w-4 h-3 bg-amber-700 border border-amber-500 rounded-sm"></span>
+
+                <span>
+                    RM200 — Bilik Deluxe Luas
+                </span>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <span class="w-4 h-3 bg-yellow-700 border border-yellow-500 rounded-sm"></span>
+
+                <span>
+                    RM100 — Bilik Standard
+                </span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ======================================== -->
+    <!-- INFO KAWASAN RESORT -->
+    <!-- ======================================== -->
+
+    <div class="bg-stone-900 p-4 rounded-xl border border-stone-800 space-y-2">
+
+        <h3 class="text-xs font-bold text-stone-400 uppercase tracking-widest flex items-center gap-2">
+            <i class="fa-solid fa-circle-info text-amber-500"></i>
+            Info Kawasan Resort
+        </h3>
+
+        <p class="text-xs text-stone-300 leading-relaxed">
+            Susun atur D'Risa Impiana Resort merangkumi chalet,
+            dorm, dewan, surau, kolam, gazebo, cafe, halaman rumput,
+            Flying Fox dan kawasan Madu Kelulut. Ketik pada nombor bilik
+            di dalam peta untuk melihat butiran bilik dan membuat tempahan.
+        </p>
+
+    </div>
+
+</section>
+
+            <!-- PAGE 4: TEMPAHAN (BOOKING FORM) -->
+            <section id="page-book" class="page-section p-4 space-y-4 hidden">
+                <div class="space-y-1">
+                    <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-calendar-check text-orange-500"></i> Tempahan Pantas WhatsApp
+                    </h2>
+                    <p class="text-xs text-stone-400">Pilih tarikh bermalam dan jenis bilik pilihan anda, sistem akan menjana mesej khusus untuk terus dihantar ke WhatsApp.</p>
+                </div>
+
+                <!-- Form Card -->
+                <div class="bg-stone-900 p-5 rounded-2xl border border-stone-800 space-y-4 shadow-xl">
+                    
+                    <!-- Nama Penuh -->
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-bold text-stone-300 uppercase tracking-wide block">Nama Penuh Tempah</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-stone-500">
+                                <i class="fa-solid fa-user"></i>
+                            </span>
+                            <input type="text" id="booking-name" placeholder="cth: Ahmad Bin Ibrahim" class="bg-stone-950 border border-stone-800 focus:border-orange-500 outline-none text-white text-sm rounded-xl block w-full pl-10 p-3 transition">
+                        </div>
+                    </div>
+
+                    <!-- Telefon Penempah -->
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-bold text-stone-300 uppercase tracking-wide block">No. Telefon</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-stone-500">
+                                <i class="fa-solid fa-phone"></i>
+                            </span>
+                            <input type="tel" id="booking-phone" placeholder="cth: 0123456789" class="bg-stone-950 border border-stone-800 focus:border-orange-500 outline-none text-white text-sm rounded-xl block w-full pl-10 p-3 transition">
+                        </div>
+                    </div>
+
+                    <!-- Pilihan Bilik -->
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-bold text-stone-300 uppercase tracking-wide block">Pilihan Bilik / Set</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-stone-500">
+                                <i class="fa-solid fa-house-user"></i>
+                            </span>
+                            <select id="booking-room-select" onchange="updateEstimatedPrice()" class="bg-stone-950 border border-stone-800 focus:border-orange-500 outline-none text-white text-sm rounded-xl block w-full pl-10 p-3 transition appearance-none">
+                                <option value="" disabled selected>Pilih Bilik Anda</option>
+                                <option value="1">Risa 1 - Family Room (RM 160)</option>
+                                <option value="2">Risa 2 - Double Room (RM 160)</option>
+                                <option value="3">Risa 3 - Family Room (RM 160)</option>
+                                <option value="4">Risa 4 - Standard Room Kiri (RM 100)</option>
+                                <option value="5">Risa 5 - Standard Room Kanan (RM 100)</option>
+                                <option value="6">Risa 6 - Double Twin Room (RM 160)</option>
+                                <option value="7">Risa 7 - Double Twin Room (RM 160)</option>
+                                <option value="8">Risa 8 - Deluxe Room (RM 200)</option>
+                                <option value="9">Risa 9 - Deluxe Room (RM 200)</option>
+                                <option value="10">Risa 10 - Deluxe Room (RM 200)</option>
+                                <option value="11">Risa 11 - Double Twin Room (RM 160)</option>
+                                <option value="12">Risa 12 - Double Twin Room (RM 160)</option>
+                                <option value="13">Risa 13 - Deluxe Room (RM 160)</option>
+                            </select>
+                            <span class="absolute inset-y-0 right-0 flex items-center pr-3.5 pointer-events-none text-stone-500">
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Check-In / Check-Out (Grid Layout) -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="space-y-1.5">
+                            <label class="text-[11px] font-bold text-stone-300 uppercase tracking-wide block">Tarikh Masuk (In)</label>
+                            <input type="date" id="booking-checkin" onchange="validateDates()" class="bg-stone-950 border border-stone-800 focus:border-orange-500 outline-none text-white text-xs rounded-xl block w-full p-3 transition">
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="text-[11px] font-bold text-stone-300 uppercase tracking-wide block">Tarikh Keluar (Out)</label>
+                            <input type="date" id="booking-checkout" onchange="validateDates()" class="bg-stone-950 border border-stone-800 focus:border-orange-500 outline-none text-white text-xs rounded-xl block w-full p-3 transition">
+                        </div>
+                    </div>
+
+                    <!-- Dewasa / Kanak-kanak Count -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="space-y-1.5">
+                            <label class="text-[11px] font-bold text-stone-300 uppercase tracking-wide block">Dewasa (Adults)</label>
+                            <select id="booking-adults" class="bg-stone-950 border border-stone-800 focus:border-orange-500 outline-none text-white text-xs rounded-xl block w-full p-3 transition">
+                                <option value="1">1 Orang</option>
+                                <option value="2" selected>2 Orang</option>
+                                <option value="3">3 Orang</option>
+                                <option value="4">4 Orang</option>
+                                <option value="5">5 Orang</option>
+                                <option value="6">6 Orang</option>
+                            </select>
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="text-[11px] font-bold text-stone-300 uppercase tracking-wide block">Kanak-kanak</label>
+                            <select id="booking-children" class="bg-stone-950 border border-stone-800 focus:border-orange-500 outline-none text-white text-xs rounded-xl block w-full p-3 transition">
+                                <option value="0" selected>0 Orang</option>
+                                <option value="1">1 Orang</option>
+                                <option value="2">2 Orang</option>
+                                <option value="3">3 Orang</option>
+                                <option value="4">4 Orang</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Cost Preview Box -->
+                    <div id="cost-preview-box" class="bg-stone-950 p-4 rounded-xl border border-stone-800 space-y-2 hidden">
+                        <div class="flex justify-between items-center text-xs text-stone-400">
+                            <span>Sewa Harian:</span>
+                            <span id="preview-daily-rate" class="font-bold text-white">RM 0</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs text-stone-400">
+                            <span>Durasi Penginapan:</span>
+                            <span id="preview-nights-count" class="font-bold text-white">0 Malam</span>
+                        </div>
+                        <hr class="border-stone-800">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-bold text-orange-400">Anggaran Jumlah:</span>
+                            <span id="preview-total-cost" class="text-lg font-black text-amber-400">RM 0</span>
+                        </div>
+                    </div>
+
+                    <!-- Error Alert Message -->
+                    <div id="booking-error" class="bg-red-950/40 border border-red-900/50 p-3 rounded-xl hidden">
+                        <p class="text-xs text-red-400 font-medium flex items-center gap-1">
+                            <i class="fa-solid fa-triangle-exclamation"></i> <span id="booking-error-text">Sila lengkapkan semua maklumat borang.</span>
+                        </p>
+                    </div>
+
+                    <!-- Booking Submit CTA button -->
+                    <button onclick="submitBookingToWhatsapp()" class="w-full bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-stone-950 font-black p-4 rounded-xl text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/20">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> HANTAR TEMPAHAN KE WASAP
+                    </button>
+                    
+                    <p class="text-[10px] text-stone-500 text-center leading-normal">
+                        Mesej tempahan akan dipindahkan secara selamat ke WhatsApp nombor rasmi Drisa Impiana Resort (0194241064).
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <!-- DETAILED ROOM PREVIEW MODAL (Slide up/Pop up overlay) -->
+        <div id="room-preview-modal" class="absolute inset-0 bg-stone-950/95 z-50 transition-all duration-300 transform translate-y-full flex flex-col justify-between hidden">
+            <!-- Modal Header -->
+            <div class="p-4 bg-stone-900 border-b border-stone-800 sticky top-0 flex justify-between items-center z-10">
+                <div class="flex items-center gap-2">
+                    <span id="modal-room-type-tag" class="bg-orange-600 text-[10px] text-stone-100 font-extrabold px-2 py-0.5 rounded-full uppercase tracking-widest">FAMILY ROOM</span>
+                    <h3 id="modal-room-title" class="text-base font-extrabold text-white">Risa 1 Details</h3>
+                </div>
+                <button onclick="closeRoomPreview()" class="w-8 h-8 rounded-full bg-stone-800 hover:bg-stone-750 flex items-center justify-center text-stone-300">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+
+            <!-- Modal Content (Scrollable) -->
+            <div class="flex-1 overflow-y-auto p-4 space-y-4 no-scrollbar">
+                
+                <!-- Main Preview Display -->
+                <div class="space-y-2">
+                    <div class="relative h-56 rounded-2xl overflow-hidden bg-stone-900 border border-stone-800 shadow-md">
+                        <img id="modal-image-display" src="https://placehold.co/600x400/221c1a/ffffff?text=Loading+Image" alt="Room preview image" class="w-full h-full object-cover">
+                        <!-- Left/Right image swiper arrows -->
+                        <div class="absolute bottom-3 right-3 bg-stone-950/80 px-2 py-1 rounded-full text-[10px] text-stone-300 font-bold border border-stone-800/80 flex items-center gap-1.5 shadow">
+                            <i class="fa-regular fa-images"></i> <span id="modal-image-index">Hadapan Bilik</span>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Visual Tabs representing Page 1/2/3 room segments -->
+                    <div class="grid grid-cols-4 gap-1.5 text-center">
+                        <button onclick="selectModalImageTab('front')" id="btn-tab-front" class="bg-orange-600 text-stone-100 p-2 rounded-lg text-[10px] font-bold border border-orange-500/30 transition">
+                            HADAPAN
+                        </button>
+                        <button onclick="selectModalImageTab('bed')" id="btn-tab-bed" class="bg-stone-900 text-stone-400 p-2 rounded-lg text-[10px] font-semibold border border-stone-850 hover:bg-stone-800 transition">
+                            KATIL
+                        </button>
+                        <button onclick="selectModalImageTab('toilet')" id="btn-tab-toilet" class="bg-stone-900 text-stone-400 p-2 rounded-lg text-[10px] font-semibold border border-stone-850 hover:bg-stone-800 transition">
+                            TANDAS
+                        </button>
+                        <button onclick="selectModalImageTab('room')" id="btn-tab-room" class="bg-stone-900 text-stone-400 p-2 rounded-lg text-[10px] font-semibold border border-stone-850 hover:bg-stone-800 transition">
+                            RUANG
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Info Cards / Pricing Grid -->
+                <div class="grid grid-cols-2 gap-2">
+                    <div class="bg-stone-900 p-3 rounded-xl border border-stone-800 flex flex-col justify-between">
+                        <span class="text-[10px] text-stone-400 font-bold uppercase tracking-wider block">Harga Sewa</span>
+                        <span id="modal-room-price" class="text-xl font-black text-amber-400 block pt-1">RM 160 <span class="text-[10px] font-normal text-stone-400">/malam</span></span>
+                    </div>
+                    <div class="bg-stone-900 p-3 rounded-xl border border-stone-800 flex flex-col justify-between">
+                        <span class="text-[10px] text-stone-400 font-bold uppercase tracking-wider block">Had Maksimum</span>
+                        <span id="modal-room-max-guests" class="text-sm font-bold text-stone-100 block pt-1 flex items-center gap-1">
+                            <i class="fa-solid fa-users text-orange-500"></i> 6 Dewasa
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Room Specifications List -->
+                <div class="bg-stone-900 p-4 rounded-xl border border-stone-800 space-y-3">
+                    <h4 class="text-xs font-bold text-stone-300 uppercase tracking-widest border-b border-stone-800 pb-2">Spesifikasi Bilik</h4>
+                    
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-stone-400 flex items-center gap-1.5"><i class="fa-solid fa-bed text-amber-500"></i> Konfigurasi Katil:</span>
+                            <span id="modal-spec-beds" class="font-medium text-stone-200 text-right">2 Queen + 1 Double Decker</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-stone-400 flex items-center gap-1.5"><i class="fa-solid fa-restroom text-amber-500"></i> Jenis Tandas:</span>
+                            <span id="modal-spec-toilet" class="font-medium text-stone-200">Tandas Duduk</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-stone-400 flex items-center gap-1.5"><i class="fa-solid fa-tv text-amber-500"></i> Kelebihan:</span>
+                            <span id="modal-spec-perks" class="font-medium text-stone-200">TV, Kipas / Aircond</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom Advantage Highlight Card (For Deluxe/Extended Suites) -->
+                <div id="modal-extended-perks-card" class="bg-orange-950/30 p-4 rounded-xl border border-orange-900/30 space-y-1.5 hidden">
+                    <h5 class="text-xs font-extrabold text-orange-400 flex items-center gap-1">
+                        <i class="fa-solid fa-circle-plus"></i> KELEBIHAN EKSTRA (PREMIUM)
+                    </h5>
+                    <p id="modal-extended-perks-text" class="text-xs text-stone-300 leading-relaxed">
+                        Bilik ini direka khas lebih luas dengan kelengkapan mini peti ais & set meja santai tambahan.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Modal Action Buttons (Fixed Bottom) -->
+            <div class="p-4 bg-stone-900 border-t border-stone-800 space-y-2">
+                <button onclick="triggerDirectBookFromModal()" class="w-full bg-orange-600 hover:bg-orange-500 active:bg-orange-700 text-white font-extrabold p-3.5 rounded-xl text-xs transition flex items-center justify-center gap-1 shadow-md shadow-orange-950/40">
+                    <i class="fa-solid fa-calendar-check"></i> LANJUTKAN TEMPAHAN INI
+                </button>
+            </div>
+        </div>
+
+        <!-- Bottom Sticky Navigation Bar (Perfect Mobile Comfort) -->
+        <nav class="bg-stone-900 border-t border-stone-800 absolute bottom-0 inset-x-0 h-16 flex justify-around items-center z-40 px-2 shadow-2xl">
+            <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center text-orange-500 flex-1 py-1 transition-all duration-200">
+                <i class="fa-solid fa-house text-lg"></i>
+                <span class="text-[9px] font-bold tracking-wide mt-1">Utama</span>
+            </button>
+            <button onclick="switchTab('rooms')" id="nav-rooms" class="nav-btn flex flex-col items-center justify-center text-stone-400 flex-1 py-1 transition-all duration-200">
+                <i class="fa-solid fa-bed text-lg"></i>
+                <span class="text-[9px] font-bold tracking-wide mt-1">Katalog</span>
+            </button>
+            <button onclick="switchTab('map')" id="nav-map" class="nav-btn flex flex-col items-center justify-center text-stone-400 flex-1 py-1 transition-all duration-200">
+                <i class="fa-solid fa-map-location-dot text-lg"></i>
+                <span class="text-[9px] font-bold tracking-wide mt-1">Peta</span>
+            </button>
+            <button onclick="switchTab('book')" id="nav-book" class="nav-btn flex flex-col items-center justify-center text-stone-400 flex-1 py-1 transition-all duration-200">
+                <i class="fa-solid fa-calendar-check text-lg"></i>
+                <span class="text-[9px] font-bold tracking-wide mt-1">Tempah</span>
+            </button>
+        </nav>
+    </div>
+
+    <script>
+        // Database lengkap katalog Drisa Impiana Resort (Risa 1 - 13) berdasarkan imej & teks katalog
+        const roomsData = {
+            1: {
+                id: 1,
+                name: "Risa 1",
+                type: "Family Room",
+                price: 160,
+                beds: "2 Katil Queen + 1 Double Decker",
+                toilet: "Tandas Duduk",
+                maxGuests: 6,
+                perks: "Peti ais, Aircond, TV, Tandas Selesa",
+                images: {
+                    front: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=600&q=80",
+                    bed: "https://images.unsplash.com/photo-1611891405120-449a7e273f7f?auto=format&fit=crop&w=600&q=80",
+                    toilet: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80",
+                    room: "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=600&q=80"
+                }
+            },
+            2: {
+                id: 2,
+                name: "Risa 2",
+                type: "Double Room",
+                price: 160,
+                beds: "2 Katil Queen",
+                toilet: "Tandas Duduk",
+                maxGuests: 4,
+                perks: "Hadapan bilik luas, TV, Selesa",
+                images: {
+                    front: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=600&q=80",
+                    bed: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=600&q=80",
+                    toilet: "https://images.unsplash.com/photo-1620626011160-9928f1b2b64a?auto=format&fit=crop&w=600&q=80",
+                    room: "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=600&q=80"
+                }
+            },
+            3: {
+                id: 3,
+                name: "Risa 3",
+                type: "Family Room",
+                price: 160,
+                beds: "1 Katil Queen + 1 Double Decker + 1 Single Bed",
+                toilet: "Tandas Cangkung",
+                maxGuests: 5,
+                perks: "Pintu Hadapan khas, TV, Sesuai Keluarga",
+                images: {
+                    front: "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=600&q=80",
+                    bed: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=600&q=80",
+                    toilet: "https://images.unsplash.com/photo-1564540574859-0dfb63985953?auto=format&fit=crop&w=600&q=80",
+                    room: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=600&q=80"
+                }
+            },
+            4: {
+                id: 4,
+                name: "Risa 4",
+                type: "Standard Room",
+                price: 100,
+                beds: "1 Katil Queen",
+                toilet: "Tandas Cangkung",
+                maxGuests: 2,
+                perks: "Sebelah Kiri, Nyaman & Murah, TV",
+                images: {
+                    front: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=600&q=80",
+                    bed: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=600&q=80",
+                    toilet: "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=600&q=80",
+                    room: "https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=600&q=80"
+                }
+            },
+            5: {
+                id: 5,
+                name: "Risa 5",
+                type: "Standard Room",
+                price: 100,
+                beds: "1 Katil Queen",
+                toilet: "Tandas Cangkung",
+                maxGuests: 2,
+                perks: "Sebelah Kanan, Nyaman & Murah, TV",
+                images: {
+                    front: "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=600&q=80",
+                    bed: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=600&q=80",
+                    toilet: "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=600&q=80",
+                    room: "https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=600&q=80"
+                }
+            },
+            6: {
+                id: 6,
+                name: "Risa 6",
+                type: "Double Twin Room",
+                price: 160,
+                beds: "2 Katil Queen",
+                toilet: "Tandas Duduk",
+                maxGuests: 4,
+                perks: "Pintu Hadapan Elegan, TV, Luas",
+                images: {
+                    front: "https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=600&q=80",
+                    bed: "https://images.unsplash.com/photo-1568495248636-6432b97bd949?auto=format&fit=crop&w=600&q=80",
+                    toilet: "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=600&q=80",
+                    room: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=600&q=80"
+                }
+            },
+            7: {
+                id: 7,
+                name: "Risa 7",
+                type: "Double Twin Room",
+                price: 160,
+                beds: "2 Katil Queen",
+                toilet: "Tandas Duduk",
+                maxGuests: 4,
+                perks: "Bilik Cozy dekat River, TV",
+                images: {
+                    front: "https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=600&q=80",
+                    bed: "https://images.unsplash.com/photo-1568495248636-6432b97bd949?auto=format&fit=crop&w=600&q=80",
+                    toilet: "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=600&q=80",
+                    room: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=600&q=80"
+                }
+            },
+            8: {
+                id: 8,
+                name: "Risa 8",
+                type: "Deluxe Room",
+                price: 200,
+                beds: "2 Katil Queen",
+                toilet: "Tandas Duduk",
+                maxGuests: 4,
+                perks: "Kelebihan Premium: Lebih Luas, Peti Ais Mini, Set Meja Santai",
+                extended: true,
+                images: {
+                    front: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=600&q=80",
+                    bed: "https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=600&q=80",
+                    toilet: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=600&q=80",
+                    room: "https://images.unsplash.com/photo-1611048267451-e6ed903d4a38?auto=format&fit=crop&w=600&q=80"
+                }
+            },
+            9: {
+                id: 9,
+                name: "Risa 9",
+                type: "Deluxe Room",
+                price: 200,
+                beds: "2 Katil Queen",
+                toilet: "Tandas Duduk",
+                maxGuests: 4,
+                perks: "Kelebihan Premium: Lebih Luas, Peti Ais Mini, Set Meja Santai",
+                extended: true,
+                images: {
+                    front: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=600&q=80",
+                    bed: "https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=600&q=80",
+                    toilet: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=600&q=80",
+                    room: "https://images.unsplash.com/photo-1611048267451-e6ed903d4a38?auto=format&fit=crop&w=600&q=80"
+                }
+            },
+            10: {
+                id: 10,
+                name: "Risa 10",
+                type: "Deluxe Room",
+                price: 200,
+                beds: "2 Katil Queen",
+                toilet: "Tandas Duduk",
+                maxGuests: 4,
+                perks: "Kelebihan Premium: Lebih Luas, Peti Ais Mini, Set Meja Santai",
+                extended: true,
+                images: {
+                    front: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=600&q=80",
+                    bed: "https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=600&q=80",
+                    toilet: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=600&q=80",
+                    room: "https://images.unsplash.com/photo-1611048267451-e6ed903d4a38?auto=format&fit=crop&w=600&q=80"
+                }
+            },
+            11: {
+                id: 11,
+                name: "Risa 11",
+                type: "Double Twin Room",
+                price: 160,
+                beds: "2 Katil Queen",
+                toilet: "Tandas Duduk",
+                maxGuests: 4,
+                perks: "Terletak berdekatan Surau, TV, Selesa",
+                images: {
+                    front: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=600&q=80",
+                    bed: "https://images.unsplash.com/photo-1568495248636-6432b97bd949?auto=format&fit=crop&w=600&q=80",
+                    toilet: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80",
+                    room: "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=600&q=80"
+                }
+            },
+            12: {
+                id: 12,
+                name: "Risa 12",
+                type: "Double Twin Room",
+                price: 160,
+                beds: "2 Katil Queen",
+                toilet: "Tandas Duduk",
+                maxGuests: 4,
+                perks: "Kedudukan tenang & santai, TV",
+                images: {
+                    front: "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=600&q=80",
+                    bed: "https://images.unsplash.com/photo-1568495248636-6432b97bd949?auto=format&fit=crop&w=600&q=80",
+                    toilet: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80",
+                    room: "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=600&q=80"
+                }
+            },
+            13: {
+                id: 13,
+                name: "Risa 13",
+                type: "Deluxe Room",
+                price: 160,
+                beds: "2 Katil Queen",
+                toilet: "Tandas Duduk",
+                maxGuests: 4,
+                perks: "Kelebihan: Set Meja, Island Table Elegan",
+                extended: true,
+                images: {
+                    front: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80",
+                    bed: "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=600&q=80",
+                    toilet: "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=600&q=80",
+                    room: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=80"
+                }
+            }
+        };
+
+        // Current active modal room state
+        let currentModalRoom = null;
+
+        // Menukar halaman navigasi bawah
+        function switchTab(tabId) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            // Show selected page
+            document.getElementById(`page-${tabId}`).classList.remove('hidden');
+
+            // Reset navigation bar state colors
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-orange-500');
+                btn.classList.add('text-stone-400');
+                btn.style.transform = 'none';
+            });
+            // Highlight active button
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            activeBtn.classList.remove('text-stone-400');
+            activeBtn.classList.add('text-orange-500');
+            activeBtn.style.transform = 'translateY(-4px)';
+
+            // Auto-scroll to top when changing tab
+            document.getElementById('main-content').scrollTop = 0;
+        }
+
+        // Menapis bilik mengikut jenis di halaman katalog
+        function filterRooms(category) {
+            // Reset active style filter buttons
+            document.querySelectorAll('.room-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-orange-600', 'text-white');
+                btn.classList.add('bg-stone-800', 'text-stone-300');
+            });
+
+            // Set active design button
+            const activeFilterBtn = document.getElementById(`filter-${category}`);
+            activeFilterBtn.classList.remove('bg-stone-800', 'text-stone-300');
+            activeFilterBtn.classList.add('bg-orange-600', 'text-white');
+
+            renderRooms(category);
+        }
+
+        // Menjana kad senarai bilik secara dinamik
+        function renderRooms(filterType = 'all') {
+            const container = document.getElementById('room-list-container');
+            container.innerHTML = '';
+
+            Object.values(roomsData).forEach(room => {
+                // Tapis mengikut kategori
+                if (filterType !== 'all') {
+                    if (filterType === 'family' && room.type !== 'Family Room') return;
+                    if (filterType === 'double' && room.type !== 'Double Room' && room.type !== 'Double Twin Room') return;
+                    if (filterType === 'deluxe' && room.type !== 'Deluxe Room') return;
+                    if (filterType === 'standard' && room.type !== 'Standard Room') return;
+                }
+
+                const card = document.createElement('div');
+                card.className = "bg-stone-900 rounded-2xl border border-stone-800 overflow-hidden shadow-md flex transition-all duration-250 active:scale-[0.98] hover:border-stone-700/80 cursor-pointer";
+                card.onclick = () => openRoomPreview(room.id);
+
+                card.innerHTML = `
+                    <div class="w-1/3 relative h-32 bg-stone-950">
+                        <img src="${room.images.front}" alt="${room.name}" class="w-full h-full object-cover">
+                        <div class="absolute top-1.5 left-1.5 bg-stone-950/85 px-1.5 py-0.5 rounded text-[8px] font-black text-amber-400">
+                            RM ${room.price}
+                        </div>
+                    </div>
+                    <div class="w-2/3 p-3 flex flex-col justify-between">
+                        <div class="space-y-0.5">
+                            <div class="flex justify-between items-start">
+                                <h4 class="font-bold text-sm text-white">${room.name}</h4>
+                                <span class="text-[9px] text-amber-500 font-extrabold uppercase tracking-wide bg-amber-500/10 px-1.5 py-0.5 rounded">${room.type}</span>
+                            </div>
+                            <p class="text-[10px] text-stone-400 flex items-center gap-1"><i class="fa-solid fa-bed text-orange-500/80"></i> ${room.beds}</p>
+                            <p class="text-[10px] text-stone-400 flex items-center gap-1"><i class="fa-solid fa-restroom text-orange-500/80"></i> ${room.toilet}</p>
+                        </div>
+                        <div class="flex justify-between items-center pt-1.5 border-t border-stone-800/60">
+                            <span class="text-[9px] text-stone-500"><i class="fa-solid fa-users text-stone-600"></i> Maks: ${room.maxGuests} Dewasa</span>
+                            <span class="text-[10px] text-orange-400 font-extrabold flex items-center gap-0.5">Lihat Butiran <i class="fa-solid fa-chevron-right text-[8px]"></i></span>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Membuka modal pratonton bilik
+        function openRoomPreview(roomId) {
+            const room = roomsData[roomId];
+            currentModalRoom = room;
+
+            // Set modal dynamic textual attributes
+            document.getElementById('modal-room-title').innerText = `${room.name} Details`;
+            document.getElementById('modal-room-type-tag').innerText = room.type.toUpperCase();
+            document.getElementById('modal-room-price').innerHTML = `RM ${room.price} <span class="text-[10px] font-normal text-stone-400">/malam</span>`;
+            document.getElementById('modal-room-max-guests').innerHTML = `<i class="fa-solid fa-users text-orange-500"></i> ${room.maxGuests} Dewasa`;
+            
+            // Set specs list
+            document.getElementById('modal-spec-beds').innerText = room.beds;
+            document.getElementById('modal-spec-toilet').innerText = room.toilet;
+            document.getElementById('modal-spec-perks').innerText = room.perks;
+
+            // Extended perks card control (deluxe options)
+            const extendedCard = document.getElementById('modal-extended-perks-card');
+            if (room.extended) {
+                extendedCard.classList.remove('hidden');
+                if (roomId === 13) {
+                    document.getElementById('modal-extended-perks-text').innerText = "Bilik Deluxe Risa 13 istimewa dilengkapi dengan set meja & 'Island Table' tersendiri.";
+                } else {
+                    document.getElementById('modal-extended-perks-text').innerText = "Kelebihan Premium bilik Deluxe: Ruang dalaman lebih luas dan dilengkapi dengan peti ais mini & set meja makan peribadi.";
+                }
+            } else {
+                extendedCard.classList.add('hidden');
+            }
+
+            // Select 'Front/Hadapan' as default tab on open
+            selectModalImageTab('front');
+
+            // Slide up the modal smooth transition
+            const modal = document.getElementById('room-preview-modal');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('translate-y-full');
+            }, 50);
+        }
+
+        // Menutup modal pratonton bilik
+        function closeRoomPreview() {
+            const modal = document.getElementById('room-preview-modal');
+            modal.classList.add('translate-y-full');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+            currentModalRoom = null;
+        }
+
+        // Memilih tab gambar khusus dalam modal pratonton (Hadapan, Katil, Tandas, Ruang)
+        function selectModalImageTab(tabKey) {
+            if (!currentModalRoom) return;
+
+            // Set dynamic images
+            const displayImg = document.getElementById('modal-image-display');
+            displayImg.src = currentModalRoom.images[tabKey];
+
+            // Set indices text badge
+            const tabLabels = {
+                front: "Pintu Hadapan Bilik",
+                bed: "Kawasan Katil",
+                toilet: "Keadaan Tandas",
+                room: "Ruang Dalaman Bilik"
+            };
+            document.getElementById('modal-image-index').innerText = tabLabels[tabKey];
+
+            // Reset tab button design states
+            ['front', 'bed', 'toilet', 'room'].forEach(key => {
+                const btn = document.getElementById(`btn-tab-${key}`);
+                btn.className = "bg-stone-900 text-stone-400 p-2 rounded-lg text-[10px] font-semibold border border-stone-850 hover:bg-stone-800 transition";
+            });
+
+            // Highlight chosen tab
+            const activeBtn = document.getElementById(`btn-tab-${tabKey}`);
+            activeBtn.className = "bg-orange-600 text-stone-100 p-2 rounded-lg text-[10px] font-bold border border-orange-500/30 transition";
+        }
+
+        // Pindah ke borang booking dari modal
+        function triggerDirectBookFromModal() {
+            if (!currentModalRoom) return;
+
+            const chosenId = currentModalRoom.id;
+            closeRoomPreview();
+
+            // Auto switch tab to booking form
+            switchTab('book');
+
+            // Pre-select chosen room inside form
+            const selectEl = document.getElementById('booking-room-select');
+            selectEl.value = chosenId;
+            updateEstimatedPrice();
+        }
+
+        // Mengesahkan tarikh masuk & keluar supaya relevan
+        function validateDates() {
+            const checkinInput = document.getElementById('booking-checkin');
+            const checkoutInput = document.getElementById('booking-checkout');
+            const errorDiv = document.getElementById('booking-error');
+            const errorText = document.getElementById('booking-error-text');
+
+            const today = new Date().toISOString().split('T')[0];
+            checkinInput.min = today;
+
+            if (checkinInput.value) {
+                checkoutInput.min = checkinInput.value;
+            }
+
+            if (checkinInput.value && checkoutInput.value) {
+                const inDate = new Date(checkinInput.value);
+                const outDate = new Date(checkoutInput.value);
+
+                if (outDate <= inDate) {
+                    errorDiv.classList.remove('hidden');
+                    errorText.innerText = "Tarikh Keluar mestilah selepas Tarikh Masuk.";
+                    checkoutInput.value = '';
+                    updateEstimatedPrice();
+                    return false;
+                }
+            }
+
+            errorDiv.classList.add('hidden');
+            updateEstimatedPrice();
+            return true;
+        }
+
+        // Mengemas kini anggaran harga berdasarkan tempoh hari malam
+        function updateEstimatedPrice() {
+            const roomSelect = document.getElementById('booking-room-select');
+            const checkinVal = document.getElementById('booking-checkin').value;
+            const checkoutVal = document.getElementById('booking-checkout').value;
+            const previewBox = document.getElementById('cost-preview-box');
+
+            if (!roomSelect.value || !checkinVal || !checkoutVal) {
+                previewBox.classList.add('hidden');
+                return;
+            }
+
+            const room = roomsData[roomSelect.value];
+            const inDate = new Date(checkinVal);
+            const outDate = new Date(checkoutVal);
+
+            // Hitung perbezaan tarikh dalam milisaat
+            const diffTime = Math.abs(outDate - inDate);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+            if (diffDays <= 0) {
+                previewBox.classList.add('hidden');
+                return;
+            }
+
+            const totalCost = room.price * diffDays;
+
+            // Kemas kini komponen UI paparan bil harga
+            document.getElementById('preview-daily-rate').innerText = `RM ${room.price} /malam`;
+            document.getElementById('preview-nights-count').innerText = `${diffDays} Malam`;
+            document.getElementById('preview-total-cost').innerText = `RM ${totalCost}`;
+
+            previewBox.classList.remove('hidden');
+        }
+
+        // Menghantar mesej tempahan terus ke WhatsApp Drisa Impiana Resort
+        function submitBookingToWhatsapp() {
+            const name = document.getElementById('booking-name').value.trim();
+            const phone = document.getElementById('booking-phone').value.trim();
+            const roomId = document.getElementById('booking-room-select').value;
+            const checkin = document.getElementById('booking-checkin').value;
+            const checkout = document.getElementById('booking-checkout').value;
+            const adults = document.getElementById('booking-adults').value;
+            const children = document.getElementById('booking-children').value;
+
+            const errorDiv = document.getElementById('booking-error');
+            const errorText = document.getElementById('booking-error-text');
+
+            // Validasi input borang penuh
+            if (!name || !phone || !roomId || !checkin || !checkout) {
+                errorDiv.classList.remove('hidden');
+                errorText.innerText = "Sila lengkapkan semua butiran borang terlebih dahulu.";
+                return;
+            }
+
+            errorDiv.classList.add('hidden');
+
+            const room = roomsData[roomId];
+            const inDate = new Date(checkin);
+            const outDate = new Date(checkout);
+            const diffDays = Math.ceil(Math.abs(outDate - inDate) / (1000 * 60 * 60 * 24));
+            const totalCost = room.price * diffDays;
+
+            // Formulasi mesej tempahan WhatsApp rasmi & kemas
+            const msgTemplate = `Salam D'Risa Impiana Resort, saya ingin membuat tempahan bermalam di bilik resort anda.\n\n` +
+                                `*BUTIRAN TEMPAHAN:*\n` +
+                                `• Nama Penempah: *${name}*\n` +
+                                `• No. Telefon: *${phone}*\n` +
+                                `• Pilihan Bilik: *${room.name} (${room.type})*\n` +
+                                `• Tarikh Check-In: *${checkin}*\n` +
+                                `• Tarikh Check-Out: *${checkout}*\n` +
+                                `• Durasi Penginapan: *${diffDays} Malam*\n` +
+                                `• Bilangan Tetamu: *${adults} Dewasa*, *${children} Kanak-kanak*\n\n` +
+                                `*ANGGARAN SEWA:* RM ${room.price} x ${diffDays} Malam = *RM ${totalCost}*\n\n` +
+                                `Mohon maklum balas pihak Drisa Impiana Resort untuk pengesahan tarikh & pembayaran deposit. Terima kasih!`;
+
+            // WhatsApp link format menggunakan kod negara Malaysia (60)
+            const whatsappNumber = "60194241064";
+            const encodedText = encodeURIComponent(msgTemplate);
+            const whatsappURL = `https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${encodedText}`;
+
+            // Buka aplikasi WhatsApp baharu
+            window.open(whatsappURL, '_blank');
+        }
+
+        // Initialize state on window loaded event
+        window.onload = function() {
+            // Render katalog penuh pada permulaan
+            renderRooms('all');
+
+            // Set input date default min values
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('booking-checkin').min = today;
+            document.getElementById('booking-checkout').min = today;
+        };
+    </script>
+</body>
+</html>
