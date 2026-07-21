@@ -4,11 +4,8 @@
 <section class="auth-card">
   <span class="eyebrow">Pemulihan akaun</span>
   <h1>Lupa PIN</h1>
-  <p>Jika e-mel tersedia dan akaun anda mempunyai alamat e-mel, pautan reset akan dihantar. Jika tidak, pihak resort akan memprosesnya secara manual.</p>
-  <form method="post">
-    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
-    <label>Nombor telefon<input type="tel" name="phone" autocomplete="tel" required></label>
-    <button class="button button-primary button-block" type="submit">Mohon reset PIN</button>
-  </form>
+  <p>Sila hubungi pihak resort untuk reset PIN.</p>
+  <a class="button button-primary button-block" href="{{ url_for('public.home') }}">Kembali ke halaman utama</a>
+  <div class="auth-links"><a href="{{ url_for('auth.login') }}">Kembali ke log masuk</a></div>
 </section>
 {% endblock %}

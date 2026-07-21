@@ -56,8 +56,10 @@ memaut kepadanya.
 ## Hardening PHASE 3A.1
 
 - `FEATURE_CUSTOMER_BOOKING_ENABLED=false` ialah nilai selamat dan lalai.
-- `/login`, `/register` dan `/tempahan` hanya memaparkan “Akan Datang”; POST
-  ditolak oleh server. `/api/availability` memulangkan 404 semasa flag dimatikan.
+- PHASE 3B menggantikan route akaun lama dengan `/daftar` dan `/log-masuk`.
+  `/login` serta `/register` kini memulangkan 404.
+- `/tempahan` kekal memaparkan “Akan Datang”; POST ditolak oleh server dan
+  `/api/availability` memulangkan 404 semasa booking flag dimatikan.
 - Template pelanggan menerima view model yang whitelist field awam sahaja.
 - Semua Settings halaman dimuatkan secara pukal dan dicache untuk satu request.
 - Galeri menggunakan pagination lapan item dan satu placeholder bagi setiap

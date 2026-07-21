@@ -29,6 +29,7 @@ def _query_count(app, client, path):
 
 
 def test_customer_feature_routes_are_server_disabled_without_writes(app, client):
+    app.config["FEATURE_CUSTOMER_ACCOUNTS_ENABLED"] = False
     with app.app_context():
         before = {
             "users": User.query.count(),
@@ -36,16 +37,19 @@ def test_customer_feature_routes_are_server_disabled_without_writes(app, client)
             "allocations": RoomAllocation.query.count(),
         }
 
-    for path in ("/login", "/register", "/tempahan"):
+    assert client.get("/login").status_code == 404
+    assert client.get("/register").status_code == 404
+
+    for path in ("/log-masuk", "/daftar", "/tempahan"):
         response = client.get(path)
         assert response.status_code == 200
         assert "Tempahan dalam talian akan dibuka tidak lama lagi".encode() in response.data
 
     assert client.get("/api/availability?checkin=2026-08-01&checkout=2026-08-02").status_code == 404
 
-    assert client.post("/login", data={"phone": "0199999999", "pin": "123456"}).status_code == 403
+    assert client.post("/log-masuk", data={"phone": "0199999999", "pin": "1234"}).status_code == 403
     assert client.post(
-        "/register",
+        "/daftar",
         data={
             "name": "Pengguna Baharu",
             "phone": "0199999999",
@@ -243,7 +247,8 @@ def test_accessibility_baseline_and_responsive_images(client):
 
 
 def test_disabled_customer_routes_have_basic_rate_limiting(app, client):
+    app.config["FEATURE_CUSTOMER_ACCOUNTS_ENABLED"] = False
     app.config["RATE_LIMIT_CUSTOMER_LOGIN"] = 2
-    assert client.get("/login").status_code == 200
-    assert client.get("/login").status_code == 200
-    assert client.get("/login").status_code == 429
+    assert client.get("/log-masuk").status_code == 200
+    assert client.get("/log-masuk").status_code == 200
+    assert client.get("/log-masuk").status_code == 429

@@ -40,10 +40,12 @@ def create_app(config_object=Config):
 
     from drims.blueprints.admin import admin_bp
     from drims.blueprints.auth import auth_bp
+    from drims.blueprints.customer import customer_bp
     from drims.blueprints.public import public_bp
 
     app.register_blueprint(public_bp)
     app.register_blueprint(auth_bp)
+    app.register_blueprint(customer_bp)
     app.register_blueprint(admin_bp)
 
     from drims.cli import register_commands

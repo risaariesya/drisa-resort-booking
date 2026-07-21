@@ -52,11 +52,9 @@ untuk kontrak kandungan Settings.
 
 ## PHASE 3A.1 — Remediation & Hardening
 
-Route `/login`, `/register`, `/tempahan` dan `/api/availability` dikawal pada
-server oleh `FEATURE_CUSTOMER_BOOKING_ENABLED`. Nilai lalai ialah `false` dan
-mesti kekal begitu sehingga PHASE 3B diluluskan. POST pelanggan ditolak sebelum
-sebarang user, booking atau allocation boleh diwujudkan; GET memaparkan halaman
-mesra “Akan Datang” atau respons API 404.
+Route `/tempahan` dan `/api/availability` dikawal pada server oleh
+`FEATURE_CUSTOMER_BOOKING_ENABLED`. Nilai lalai kekal `false`; POST ditolak
+sebelum booking atau allocation boleh diwujudkan dan API memulangkan 404.
 
 Kandungan awam menggunakan read model ber-whitelist, Settings bulk loader dan
 cache aras request. Home dan semua halaman bilik tidak menerima model database
@@ -69,6 +67,25 @@ CSP, HSTS untuk production HTTPS, header pelayar, rate limit asas, fallback
 imej tanpa inline script dan cache panjang hanya untuk aset ber-versi. Rate
 limiter semasa adalah per-process; deployment multi-worker hendaklah beralih
 kepada stor kongsi dalam fasa operasi akan datang.
+
+## PHASE 3B — Customer Account Foundation
+
+Akaun pelanggan menggunakan nombor telefon Malaysia dan PIN empat digit.
+Route canonical ialah `/daftar`, `/log-masuk`, `/lupa-pin`, `/akaun`,
+`/akaun/profil` dan `/akaun/tukar-pin`; `/login` serta `/register` memulangkan
+404. Akaun staf tidak boleh menggunakan aliran pelanggan.
+
+`FEATURE_CUSTOMER_ACCOUNTS_ENABLED=true` mengaktifkan identiti pelanggan secara
+berasingan daripada `FEATURE_CUSTOMER_BOOKING_ENABLED=false`. Dashboard hanya
+memaparkan booking akan datang yang sudah dikaitkan kepada akaun. Ia tidak
+mencipta booking, payment atau history.
+
+PIN lemah dan PIN yang sama dengan empat digit terakhir telefon ditolak. Lima
+kegagalan login mengunci akaun selama satu minit. Pemulihan PIN tidak
+menggunakan OTP atau e-mel; pelanggan diarahkan menghubungi pihak resort.
+
+Keputusan seni bina penuh direkodkan dalam
+[`ADR-004-customer-identity.md`](docs/adr/ADR-004-customer-identity.md).
 
 ## Menjalankan PostgreSQL untuk development
 

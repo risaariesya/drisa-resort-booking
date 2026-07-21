@@ -29,9 +29,16 @@ class Config:
         "pool_pre_ping": True,
     }
     DEBUG = _env_bool("FLASK_DEBUG", False)
+    FEATURE_CUSTOMER_ACCOUNTS_ENABLED = _env_bool(
+        "FEATURE_CUSTOMER_ACCOUNTS_ENABLED", True
+    )
     FEATURE_CUSTOMER_BOOKING_ENABLED = _env_bool(
         "FEATURE_CUSTOMER_BOOKING_ENABLED", False
     )
+    CUSTOMER_SESSION_TIMEOUT_MINUTES = int(
+        os.environ.get("CUSTOMER_SESSION_TIMEOUT_MINUTES", "120")
+    )
+    CUSTOMER_REMEMBER_DAYS = int(os.environ.get("CUSTOMER_REMEMBER_DAYS", "30"))
     BASE_URL = os.environ.get("DRIMS_BASE_URL", "http://127.0.0.1:5000")
     BACKUP_DIRECTORY = os.environ.get(
         "BACKUP_DIRECTORY", str(BASE_DIR / "var" / "backups")
@@ -43,4 +50,5 @@ class Config:
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"
     SESSION_COOKIE_SECURE = _env_bool("COOKIE_SECURE", ENVIRONMENT == "production")
+    SESSION_REFRESH_EACH_REQUEST = True
     MAX_CONTENT_LENGTH = 8 * 1024 * 1024

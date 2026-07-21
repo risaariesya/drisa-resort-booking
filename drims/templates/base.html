@@ -26,14 +26,19 @@
           <a href="{{ url_for('public.resort_map') }}" {% if request.endpoint == 'public.resort_map' %}aria-current="page"{% endif %}>Peta</a>
           <a href="{{ url_for('public.faq') }}" {% if request.endpoint == 'public.faq' %}aria-current="page"{% endif %}>FAQ</a>
         </nav>
-        {% if current_user %}
+        {% if session_identity %}
           <div class="header-actions customer-session-actions">
-            <span class="user-chip">{{ current_user.name }}</span>
-            {% if current_user.is_staff %}<a class="button button-small button-ghost" href="{{ url_for('admin.dashboard') }}">Operasi</a>{% endif %}
+            {% if session_identity.is_customer %}<a class="button button-small button-ghost account-header-link" href="{{ url_for('customer.dashboard') }}" {% if request.blueprint == 'customer' %}aria-current="page"{% endif %}>Akaun</a>{% endif %}
+            {% if session_identity.is_staff %}<a class="button button-small button-ghost" href="{{ url_for('admin.dashboard') }}">Operasi</a>{% endif %}
             <form method="post" action="{{ url_for('auth.logout') }}">
               <input type="hidden" name="_csrf" value="{{ csrf_token }}">
               <button class="button button-small button-ghost" type="submit">Keluar</button>
             </form>
+          </div>
+        {% else %}
+          <div class="header-actions guest-account-actions">
+            <a class="button button-small button-ghost" href="{{ url_for('auth.login') }}">Log Masuk</a>
+            <a class="button button-small button-header-accent" href="{{ url_for('auth.register') }}">Daftar</a>
           </div>
         {% endif %}
       </div>
@@ -62,6 +67,11 @@
       <a href="{{ url_for('public.room_listing') }}" {% if request.endpoint in ['public.room_listing', 'public.room_detail'] %}aria-current="page"{% endif %}><span>▤</span>Bilik</a>
       <a href="{{ url_for('public.gallery') }}" {% if request.endpoint == 'public.gallery' %}aria-current="page"{% endif %}><span>▧</span>Galeri</a>
       <a href="{{ url_for('public.resort_map') }}" {% if request.endpoint == 'public.resort_map' %}aria-current="page"{% endif %}><span>⌖</span>Peta</a>
+      {% if session_identity and session_identity.is_customer %}
+        <a href="{{ url_for('customer.dashboard') }}" {% if request.blueprint == 'customer' %}aria-current="page"{% endif %}><span>●</span>Akaun</a>
+      {% else %}
+        <a href="{{ url_for('auth.login') }}" {% if request.endpoint == 'auth.login' %}aria-current="page"{% endif %}><span>●</span>Log Masuk</a>
+      {% endif %}
     </nav>
   </div>
   <script src="{{ url_for('static', filename='js/customer-images.js', v=asset_version) }}" defer></script>

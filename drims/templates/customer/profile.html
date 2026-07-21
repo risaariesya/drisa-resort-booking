@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Profil Saya · {{ site.resort_name }}{% endblock %}
+{% block content %}
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="{{ url_for('customer.dashboard') }}">Akaun</a><span>/</span><strong>Profil</strong>
+</nav>
+
+<section class="customer-account-header customer-profile-header">
+  <div class="customer-avatar" aria-hidden="true">{{ profile.initials }}</div>
+  <div><span class="eyebrow">Profil pelanggan</span><h1>{{ profile.name }}</h1><p>{{ profile.phone }}</p></div>
+</section>
+
+<div class="profile-form-grid">
+  <section class="account-form-card">
+    <h2>Maklumat peribadi</h2>
+    <p>Nombor telefon digunakan sebagai identiti akaun dan tidak boleh ditukar.</p>
+    <form method="post" action="{{ url_for('customer.profile') }}">
+      <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+      <label>Nama penuh<input name="name" maxlength="160" value="{{ profile.name }}" autocomplete="name" required></label>
+      <div class="readonly-field"><span>Nombor telefon</span><strong>{{ profile.phone }}</strong></div>
+      <button class="button button-primary button-block" type="submit">Simpan Nama</button>
+    </form>
+  </section>
+
+  <section class="account-form-card">
+    <h2>Tukar PIN</h2>
+    <p>PIN baharu mesti empat digit dan mematuhi peraturan keselamatan akaun.</p>
+    <form method="post" action="{{ url_for('customer.change_pin') }}">
+      <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+      <label>PIN Semasa<input type="password" name="current_pin" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="current-password" required></label>
+      <label>PIN Baru<input type="password" name="new_pin" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="new-password" required></label>
+      <label>Sahkan PIN Baru<input type="password" name="new_pin_confirmation" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="new-password" required></label>
+      <p class="form-help">Elakkan 0000, 1111, 1234 dan empat digit terakhir nombor telefon.</p>
+      <button class="button button-primary button-block" type="submit">Tukar PIN</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

@@ -67,6 +67,7 @@ code { color: #fdba74; }
 .button-primary { background: var(--orange); color: white; }
 .button-secondary { background: var(--surface-2); border-color: var(--line); }
 .button-ghost { background: transparent; border-color: rgba(255,255,255,.25); }
+.button-header-accent { color: #431407; background: var(--amber); }
 .button-whatsapp { background: var(--green); color: white; }
 .button-danger { background: var(--red); color: white; }
 .button-small { min-height: 44px; padding: 8px 11px; font-size: .78rem; border-radius: 9px; }
@@ -120,6 +121,10 @@ input:focus, select:focus, textarea:focus { border-color: #f97316; box-shadow: 0
 .auth-card { max-width: 500px; margin: 28px auto; padding: clamp(22px, 5vw, 38px); }
 .auth-card > p { color: var(--muted); }
 .auth-links { display: flex; justify-content: space-between; margin-top: 18px; color: #fb923c; font-size: .84rem; font-weight: 700; }
+.auth-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.auth-links span { display: inline-flex; align-items: center; color: var(--muted); }
+.remember-login { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.remember-login input { width: 20px; min-height: 20px; margin: 0; accent-color: var(--orange); }
 .success-panel { text-align: center; max-width: 640px; margin: 28px auto 18px; }
 .success-icon { display: grid; place-items: center; width: 62px; height: 62px; margin: 0 auto 16px; border-radius: 50%; background: var(--green); font-size: 2rem; font-weight: 900; }
 .summary-card { max-width: 640px; margin: 0 auto; padding: clamp(20px, 5vw, 34px); }
@@ -409,11 +414,38 @@ td a { color: #c2410c; }
 .coming-soon-panel p { max-width: 520px; color: #d6d3d1; }
 .contact-unavailable { color: #d6d3d1; }
 
+/* Phase 3B — customer identity. */
+.customer-account-header { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; margin: 18px 0 24px; padding: clamp(20px, 5vw, 34px); border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(125deg, rgba(154,52,18,.35), var(--surface) 58%); }
+.customer-account-header h1 { margin: 0 0 5px; }
+.customer-account-header p { margin: 0; color: #d6d3d1; }
+.customer-avatar { display: grid; place-items: center; width: 72px; height: 72px; border: 3px solid #fdba74; border-radius: 50%; color: #431407; background: var(--amber); font-size: 1.45rem; font-weight: 900; letter-spacing: .04em; }
+.account-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.account-facts article { display: grid; gap: 5px; min-height: 92px; padding: 17px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.account-facts span { color: var(--muted); font-size: .8rem; }
+.account-facts strong { font-size: 1rem; }
+.account-status { color: #86efac; }
+.upcoming-booking-list { display: grid; gap: 12px; }
+.upcoming-booking-card { display: grid; grid-template-columns: minmax(170px, .65fr) 1fr; gap: 20px; padding: 19px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); }
+.upcoming-booking-card h3 { margin: 0; }
+.upcoming-booking-card dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0; }
+.upcoming-booking-card dl div { padding: 10px; border-radius: 10px; background: #0c0a09; }
+.upcoming-booking-card dt { color: var(--muted); font-size: .75rem; }
+.upcoming-booking-card dd { margin: 3px 0 0; font-size: .8rem; font-weight: 800; }
+.account-action-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 26px 0 10px; }
+.customer-profile-header { grid-template-columns: auto 1fr; }
+.profile-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.account-form-card { padding: clamp(18px, 4vw, 28px); border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+.account-form-card > p { color: var(--muted); font-size: .82rem; }
+.readonly-field { display: grid; gap: 5px; min-height: 70px; margin-bottom: 16px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: #0c0a09; }
+.readonly-field span { color: var(--muted); font-size: .75rem; }
+.readonly-field strong { font-size: .9rem; }
+
 @media (max-width: 850px) {
   .intro-section { grid-template-columns: 1fr 2fr; }
   .intro-stats { grid-column: 1 / -1; }
   .facility-grid, .gallery-page-grid, .marker-directory-grid { grid-template-columns: repeat(2, 1fr); }
   .room-detail-hero, .resort-map-page, .faq-page-layout { grid-template-columns: 1fr; }
+  .profile-form-grid { grid-template-columns: 1fr; }
   .room-booking-summary, .map-legend-card, .faq-contact-card { position: static; }
 }
 
@@ -447,6 +479,12 @@ td a { color: #c2410c; }
   .site-footer { display: grid; padding-bottom: 90px; }
   .site-footer nav { grid-template-columns: repeat(2, 1fr); }
   .gallery-pagination { flex-wrap: wrap; }
+  .customer-account-header { grid-template-columns: auto 1fr; gap: 13px; padding: 18px; }
+  .customer-account-header > .button { grid-column: 1 / -1; }
+  .customer-avatar { width: 58px; height: 58px; font-size: 1.15rem; }
+  .account-facts, .account-action-grid { grid-template-columns: 1fr; }
+  .upcoming-booking-card { grid-template-columns: 1fr; }
+  .upcoming-booking-card dl { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 390px) {

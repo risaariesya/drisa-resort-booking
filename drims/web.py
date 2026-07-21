@@ -5,8 +5,11 @@ from flask import abort, g, request, session
 
 from drims.models.enums import BOOKING_STATUS_LABELS, PAYMENT_STATUS_LABELS
 from drims.services.resorts import get_default_resort
-from drims.services.auth import load_current_user
-from drims.services.features import customer_booking_enabled
+from drims.services.auth import load_current_user, session_identity_viewmodel
+from drims.services.features import (
+    customer_accounts_enabled,
+    customer_booking_enabled,
+)
 
 
 ROOM_STATUS_LABELS = {
@@ -22,18 +25,17 @@ def register_web_helpers(app):
     @app.before_request
     def prepare_request():
         load_current_user()
-        if (
-            request.method in {"POST", "PUT", "PATCH", "DELETE"}
-            and not customer_booking_enabled()
-            and request.endpoint
-            in {
+        if request.method in {"POST", "PUT", "PATCH", "DELETE"}:
+            if not customer_accounts_enabled() and request.endpoint in {
                 "auth.login",
                 "auth.register",
+            }:
+                abort(403, "Fungsi akaun pelanggan belum dibuka.")
+            if not customer_booking_enabled() and request.endpoint in {
                 "public.booking_form",
                 "public.availability_api",
-            }
-        ):
-            abort(403, "Fungsi pelanggan ini belum dibuka.")
+            }:
+                abort(403, "Tempahan dalam talian belum dibuka.")
         if "csrf_token" not in session:
             session["csrf_token"] = secrets.token_urlsafe(32)
         if request.method in {"POST", "PUT", "PATCH", "DELETE"}:
@@ -47,7 +49,10 @@ def register_web_helpers(app):
     def inject_globals():
         resort = get_default_resort(required=False)
         return {
-            "current_user": g.current_user,
+            # ORM users are exposed only to the staff blueprint. Public and
+            # customer templates receive the immutable session ViewModel.
+            "current_user": g.current_user if request.blueprint == "admin" else None,
+            "session_identity": session_identity_viewmodel(g.current_user),
             "csrf_token": session.get("csrf_token"),
             "booking_status_labels": BOOKING_STATUS_LABELS,
             "payment_status_labels": PAYMENT_STATUS_LABELS,

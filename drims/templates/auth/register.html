@@ -6,16 +6,15 @@
   <h1>Daftar dengan mudah</h1>
   <form method="post">
     <input type="hidden" name="_csrf" value="{{ csrf_token }}">
-    <label>Nama penuh<input name="name" value="{{ request.form.get('name', '') }}" autocomplete="name" required></label>
-    <label>Nombor telefon<input type="tel" name="phone" value="{{ request.form.get('phone', '') }}" autocomplete="tel" required></label>
-    <label>E-mel <small>(pilihan, untuk reset PIN)</small><input type="email" name="email" value="{{ request.form.get('email', '') }}" autocomplete="email"></label>
+    <label>Nama penuh<input name="name" maxlength="160" value="{{ request.form.get('name', '') }}" autocomplete="name" required></label>
+    <label>Nombor telefon Malaysia<input type="tel" name="phone" value="{{ request.form.get('phone', '') }}" autocomplete="tel" inputmode="tel" placeholder="0194241064" required></label>
     <div class="form-grid two">
-      <label>PIN<input type="password" name="pin" inputmode="numeric" autocomplete="new-password" required></label>
-      <label>Ulang PIN<input type="password" name="pin_confirm" inputmode="numeric" autocomplete="new-password" required></label>
+      <label>PIN 4 digit<input type="password" name="pin" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="new-password" required></label>
+      <label>Sahkan PIN<input type="password" name="pin_confirm" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="new-password" required></label>
     </div>
-    <p class="form-help">Gunakan 4 hingga 12 digit yang mudah anda ingat tetapi sukar diteka.</p>
+    <p class="form-help">Elakkan 0000, 1111, 1234 dan empat digit terakhir nombor telefon.</p>
     <button class="button button-primary button-block" type="submit">Cipta akaun</button>
   </form>
+  <div class="auth-links"><span>Sudah mempunyai akaun?</span><a href="{{ url_for('auth.login') }}">Log masuk</a></div>
 </section>
 {% endblock %}
-

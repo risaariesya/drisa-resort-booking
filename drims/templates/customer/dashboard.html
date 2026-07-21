@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Akaun Saya · {{ site.resort_name }}{% endblock %}
+{% block content %}
+<section class="customer-account-header">
+  <div class="customer-avatar" aria-hidden="true">{{ dashboard.initials }}</div>
+  <div>
+    <span class="eyebrow">Akaun pelanggan</span>
+    <h1>{{ dashboard.name }}</h1>
+    <p>{{ dashboard.phone }}</p>
+  </div>
+  <a class="button button-secondary" href="{{ url_for('customer.profile') }}">Urus Profil</a>
+</section>
+
+<section class="account-facts" aria-label="Maklumat akaun">
+  <article><span>Tarikh daftar</span><strong>{{ dashboard.registered_on }}</strong></article>
+  <article><span>Status akaun</span><strong class="account-status">{{ dashboard.account_status }}</strong></article>
+</section>
+
+<section class="section customer-upcoming-section">
+  <div class="section-heading"><div><span class="eyebrow">Penginapan anda</span><h2>Tempahan Akan Datang</h2></div></div>
+  {% if dashboard.upcoming_bookings %}
+    <div class="upcoming-booking-list">
+      {% for booking in dashboard.upcoming_bookings %}
+        <article class="upcoming-booking-card">
+          <div><span class="eyebrow">{{ booking.reference }}</span><h3>{{ booking.room_name }}</h3></div>
+          <dl>
+            <div><dt>Tarikh</dt><dd>{{ booking.checkin_date }} – {{ booking.checkout_date }}</dd></div>
+            <div><dt>Status</dt><dd>{{ booking.status }}</dd></div>
+            <div><dt>Jumlah</dt><dd>{{ booking.total }}</dd></div>
+          </dl>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="content-empty"><strong>Tiada tempahan lagi.</strong><span>Terokai pilihan penginapan D'Risa sementara tempahan dalam talian belum dibuka.</span></div>
+  {% endif %}
+</section>
+
+<section class="account-action-grid" aria-label="Tindakan akaun">
+  <a class="button button-primary" href="{{ url_for('public.room_listing') }}">Lihat Bilik</a>
+  {% if dashboard.whatsapp_url %}<a class="button button-whatsapp" href="{{ dashboard.whatsapp_url }}" target="_blank" rel="noopener">Hubungi WhatsApp</a>{% endif %}
+</section>
+{% endblock %}
