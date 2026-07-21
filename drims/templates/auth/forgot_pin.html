@@ -4,7 +4,7 @@
 <section class="auth-card">
   <span class="eyebrow">Pemulihan akaun</span>
   <h1>Lupa PIN</h1>
-  <p>Jika e-mel telah dikonfigurasi dan akaun anda mempunyai e-mel, pautan reset akan dihantar. Jika tidak, Admin akan memprosesnya secara manual.</p>
+  <p>Jika e-mel tersedia dan akaun anda mempunyai alamat e-mel, pautan reset akan dihantar. Jika tidak, pihak resort akan memprosesnya secara manual.</p>
   <form method="post">
     <input type="hidden" name="_csrf" value="{{ csrf_token }}">
     <label>Nombor telefon<input type="tel" name="phone" autocomplete="tel" required></label>
@@ -12,4 +12,3 @@
   </form>
 </section>
 {% endblock %}
-

@@ -1,6 +1,6 @@
 import uuid
 
-from flask import Blueprint, current_app, flash, g, redirect, render_template, request, url_for
+from flask import Blueprint, abort, current_app, flash, g, redirect, render_template, request, url_for
 from itsdangerous import BadSignature, SignatureExpired, URLSafeTimedSerializer
 
 from drims.extensions import db
@@ -18,6 +18,9 @@ from drims.services.auth import (
     valid_pin,
 )
 from drims.services.email import email_is_configured, send_email
+from drims.services.customer_content import BASE_SITE_SETTING_KEYS, get_customer_content
+from drims.services.features import customer_booking_enabled
+from drims.services.rate_limit import rate_limit
 
 
 auth_bp = Blueprint("auth", __name__)
@@ -27,8 +30,18 @@ def _reset_serializer():
     return URLSafeTimedSerializer(current_app.secret_key, salt="drims-pin-reset-v2")
 
 
+def _customer_coming_soon():
+    content = get_customer_content(BASE_SITE_SETTING_KEYS)
+    return render_template("public/coming_soon.html", site=content.site())
+
+
 @auth_bp.route("/register", methods=["GET", "POST"])
+@rate_limit("customer_register", default_limit=20)
 def register():
+    if not customer_booking_enabled():
+        if request.method == "POST":
+            abort(403, "Pendaftaran pelanggan belum dibuka.")
+        return _customer_coming_soon()
     if g.current_user:
         return redirect(url_for("public.home"))
     if request.method == "POST":
@@ -74,7 +87,12 @@ def register():
 
 
 @auth_bp.route("/login", methods=["GET", "POST"])
+@rate_limit("customer_login", default_limit=20)
 def login():
+    if not customer_booking_enabled():
+        if request.method == "POST":
+            abort(403, "Log masuk pelanggan belum dibuka.")
+        return _customer_coming_soon()
     if g.current_user:
         return redirect(url_for("public.home"))
     if request.method == "POST":
@@ -92,6 +110,7 @@ def login():
 
 
 @auth_bp.route("/admin/login", methods=["GET", "POST"])
+@rate_limit("staff_login", default_limit=20)
 def admin_login():
     if g.current_user and g.current_user.is_staff:
         return redirect(url_for("admin.dashboard"))
@@ -147,7 +166,7 @@ def forgot_pin():
             db.session.commit()
         flash(
             "Permintaan diterima. Jika e-mel tersedia, pautan reset akan dihantar. "
-            "Jika tidak, Owner akan membantu reset secara manual.",
+            "Jika tidak, pihak resort akan membantu reset secara manual.",
             "success",
         )
         return redirect(url_for("auth.login"))

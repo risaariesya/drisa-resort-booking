@@ -1,0 +1,33 @@
+<article class="room-card customer-room-card">
+  <a class="room-card-media" href="{{ url_for('public.room_detail', room_id=room.id) }}" aria-label="Lihat butiran {{ room.name }}">
+    <img
+      src="{{ room.primary_image.path }}"
+      alt="{{ room.primary_image.alt }}"
+      width="{{ room.primary_image.width }}"
+      height="{{ room.primary_image.height }}"
+      loading="lazy"
+      decoding="async"
+      sizes="(max-width: 390px) 100vw, (max-width: 620px) 39vw, 22vw"
+      data-image-fallback="{{ room.primary_image.fallback }}"
+      {% if room.primary_image.srcset %}srcset="{{ room.primary_image.srcset }}"{% endif %}
+    >
+    <span class="room-type-chip">{{ room.room_type }}</span>
+  </a>
+  <div class="room-card-body">
+    <div class="row-between">
+      <h3>{{ room.name }}</h3>
+      <span class="room-capacity" aria-label="Kapasiti maksimum">{{ room.max_adults }} dewasa</span>
+    </div>
+    <p>{{ room.beds }}</p>
+    <p>{{ room.toilet_type }}</p>
+    {% if room.features %}
+      <ul class="room-feature-inline">
+        {% for feature in room.features[:3] %}<li>{{ feature }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+    <div class="room-card-footer">
+      <strong>{{ room.nightly_rate_cents|money }}<small>/ malam</small></strong>
+      <a class="button button-small button-secondary" href="{{ url_for('public.room_detail', room_id=room.id) }}">Lihat Butiran</a>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Pengumuman · {{ resort_name }}{% endblock %}
+{% block content %}
+<header class="customer-page-header">
+  <span class="eyebrow">Makluman resort</span>
+  <h1>Pengumuman terkini</h1>
+  <p>Semak makluman penting sebelum merancang kunjungan anda.</p>
+</header>
+
+{% if announcement %}
+  <article class="announcement-detail announcement-level-{{ announcement.level }}">
+    <span class="eyebrow">Aktif</span><h2>{{ announcement.title }}</h2><p>{{ announcement.message }}</p>
+  </article>
+{% else %}
+  <div class="content-empty announcement-empty"><strong>Tiada pengumuman aktif</strong><span>Makluman baharu akan dipaparkan di sini apabila diterbitkan.</span></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Galeri · {{ resort_name }}{% endblock %}
+{% block content %}
+<header class="customer-page-header">
+  <span class="eyebrow">Galeri D'Risa</span>
+  <h1>Lihat ruang sebelum berkunjung</h1>
+  <p>Terokai pilihan bilik dan suasana resort. Gambar rasmi akan ditambah dari semasa ke semasa.</p>
+</header>
+
+<nav class="customer-filter-pills" aria-label="Tapis kategori galeri">
+  <a class="{{ 'active' if not active_category }}" href="{{ url_for('public.gallery') }}" {% if not active_category %}aria-current="page"{% endif %}>Semua</a>
+  {% for code, label in categories.items() %}
+    <a class="{{ 'active' if active_category == code }}" href="{{ url_for('public.gallery', kategori=code) }}" {% if active_category == code %}aria-current="page"{% endif %}>{{ label }}</a>
+  {% endfor %}
+</nav>
+
+<section class="gallery-grid gallery-page-grid">
+  {% for item in gallery_items %}
+    <article class="gallery-card" data-gallery-item>
+      {% if item.room_id %}<a href="{{ url_for('public.room_detail', room_id=item.room_id) }}">{% endif %}
+      <img src="{{ item.image.path }}" alt="{{ item.image.alt }}" width="{{ item.image.width }}" height="{{ item.image.height }}" loading="lazy" decoding="async" sizes="(max-width: 390px) 100vw, (max-width: 850px) 50vw, 33vw" data-image-fallback="{{ item.image.fallback }}"{% if item.image.srcset %} srcset="{{ item.image.srcset }}"{% endif %}>
+      <span><strong>{{ item.title }}</strong><small>{{ item.caption }}</small></span>
+      {% if item.room_id %}</a>{% endif %}
+    </article>
+  {% else %}
+    <div class="content-empty"><strong>Galeri belum mempunyai kandungan</strong><span>Gambar resort akan ditambah tidak lama lagi.</span></div>
+  {% endfor %}
+</section>
+{% if pagination.pages > 1 %}
+  <nav class="gallery-pagination" aria-label="Halaman galeri">
+    {% if pagination.has_previous %}<a class="button button-secondary" href="{{ url_for('public.gallery', kategori=active_category or none, page=pagination.page - 1) }}" rel="prev">← Sebelumnya</a>{% endif %}
+    <span>Halaman {{ pagination.page }} daripada {{ pagination.pages }}</span>
+    {% if pagination.has_next %}<a class="button button-secondary" href="{{ url_for('public.gallery', kategori=active_category or none, page=pagination.page + 1) }}" rel="next">Muat Lagi →</a>{% endif %}
+  </nav>
+{% endif %}
+{% endblock %}

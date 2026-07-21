@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}FAQ · {{ resort_name }}{% endblock %}
+{% block content %}
+<header class="customer-page-header">
+  <span class="eyebrow">Soalan lazim</span>
+  <h1>Maklumat untuk pelanggan</h1>
+  <p>Jawapan ringkas kepada pertanyaan yang sering diajukan sebelum berkunjung.</p>
+</header>
+
+<section class="faq-page-layout">
+  <div class="faq-list">
+    {% for faq in faq_entries %}
+      <details class="faq-item" {% if loop.first %}open{% endif %}>
+        <summary>{{ faq.question }}</summary><p>{{ faq.answer }}</p>
+      </details>
+    {% else %}
+      <div class="content-empty"><strong>FAQ belum diterbitkan</strong><span>Sila hubungi pihak resort jika anda memerlukan bantuan.</span></div>
+    {% endfor %}
+  </div>
+  {% if whatsapp.url %}<aside class="faq-contact-card"><span class="eyebrow">Masih perlukan bantuan?</span><h2>Hubungi pihak resort</h2><p>Pasukan kami sedia membantu melalui WhatsApp.</p><a class="button button-whatsapp button-block" href="{{ whatsapp.url }}" target="_blank" rel="noopener">Hubungi WhatsApp</a></aside>{% endif %}
+</section>
+{% endblock %}

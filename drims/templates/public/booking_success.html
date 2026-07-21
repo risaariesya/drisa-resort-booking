@@ -18,8 +18,7 @@
     <div><dt>Jumlah</dt><dd>{{ booking.total_cents|money }}</dd></div>
     <div><dt>Pilihan</dt><dd>{{ 'Deposit ' ~ booking.deposit_percent_snapshot ~ '%' if booking.payment_option == 'DEPOSIT' else 'Bayaran penuh' }}</dd></div>
   </dl>
-  <p class="info-box">Simpan nombor rujukan ini. Admin akan mengemas kini status selepas menyemak tarikh dan maklumat bayaran.</p>
+  <p class="info-box">Simpan nombor rujukan ini. Pihak resort akan mengemas kini status selepas menyemak tarikh dan maklumat bayaran.</p>
   <a class="button button-whatsapp button-block" target="_blank" rel="noopener" href="https://wa.me/{{ whatsapp }}?text=Salam%20D%27Risa%2C%20saya%20telah%20membuat%20tempahan%20{{ booking.reference }}.">Hubungi melalui WhatsApp</a>
 </section>
 {% endblock %}
-

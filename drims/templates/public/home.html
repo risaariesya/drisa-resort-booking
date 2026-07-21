@@ -1,51 +1,117 @@
 {% extends "base.html" %}
 {% block content %}
-{% if announcement %}<div class="announcement"><strong>Pengumuman</strong><span>{{ announcement }}</span></div>{% endif %}
-<section class="hero">
-  <img src="{{ hero_image }}" alt="" aria-hidden="true">
+{% if announcement %}
+  <a class="announcement announcement-preview" href="{{ url_for('public.announcements') }}">
+    <strong>{{ announcement.title }}</strong><span>{{ announcement.message }}</span><span aria-hidden="true">→</span>
+  </a>
+{% else %}
+  <div class="announcement announcement-preview announcement-muted"><strong>Pengumuman</strong><span>Tiada pengumuman aktif pada masa ini.</span></div>
+{% endif %}
+
+<section class="hero customer-hero">
+  <img src="{{ site.hero_image.path }}" alt="{{ site.hero_image.alt }}" width="{{ site.hero_image.width }}" height="{{ site.hero_image.height }}" decoding="async" fetchpriority="high" sizes="100vw" data-image-fallback="/public/images/gallery/placeholder.svg"{% if site.hero_image.srcset %} srcset="{{ site.hero_image.srcset }}"{% endif %}>
   <div class="hero-overlay">
     <span class="eyebrow">Selamat datang</span>
-    <h1>Percutian keluarga dalam suasana kampung yang damai</h1>
-    <p>Pilih bilik, semak tarikh dan hantar tempahan terus melalui DRIMS.</p>
-    <a class="button button-primary" href="{{ url_for('public.booking_form') }}">Semak ketersediaan</a>
+    <h1>{{ site.hero_headline }}</h1>
+    <p>{{ site.hero_subtitle }}</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="{{ url_for('public.room_listing') }}">Lihat semua bilik</a>
+      {% if whatsapp.url %}<a class="button button-whatsapp" href="{{ whatsapp.url }}" target="_blank" rel="noopener">Hubungi WhatsApp</a>{% endif %}
+    </div>
   </div>
 </section>
 
-<section class="quick-grid" aria-label="Pautan pantas">
-  <a class="quick-card" href="#bilik"><span class="quick-icon">▤</span><strong>Lihat bilik</strong><small>13 pilihan penginapan</small></a>
-  <a class="quick-card" href="#peta"><span class="quick-icon">⌖</span><strong>Peta resort</strong><small>Kemudahan dan lokasi bilik</small></a>
+<section class="section intro-section">
+  <div class="section-kicker">Tentang resort</div>
+  <div class="intro-copy">
+    <h2>{{ site.introduction.title }}</h2>
+    <p>{{ site.introduction.body }}</p>
+  </div>
+  <dl class="intro-stats">
+    {% for stat in home_stats %}<div><dt>{{ stat.value }}</dt><dd>{{ stat.label }}</dd></div>{% endfor %}
+  </dl>
 </section>
 
-<section id="bilik" class="section">
+<section class="section">
   <div class="section-heading">
-    <div><span class="eyebrow">Katalog rasmi</span><h2>Pilih penginapan anda</h2></div>
-    <a href="{{ url_for('public.booking_form') }}">Semak tarikh →</a>
+    <div><span class="eyebrow">Pilihan penginapan</span><h2>Bilik pilihan untuk anda terokai</h2></div>
+    <a href="{{ url_for('public.room_listing') }}">Semua bilik →</a>
   </div>
-  <div class="room-grid">
-    {% for room in rooms %}
-      <article class="room-card">
-        <img src="{{ room.images[0].path if room.images else '/public/images/rooms/placeholder.svg' }}" alt="{{ room.images[0].alt_text if room.images else room.name }}">
-        <div class="room-card-body">
-          <div class="row-between"><h3>{{ room.name }}</h3><span class="tag">{{ room.room_type }}</span></div>
-          <p>{{ room.beds }}</p>
-          <p>{{ room.toilet_type }} · Maks. {{ room.max_adults }} dewasa</p>
-          {% if room.data_conflict %}<span class="data-note">Data sementara—boleh disemak Admin</span>{% endif %}
-          <div class="room-card-footer">
-            <strong>{{ room.nightly_rate_cents|money }}<small>/malam</small></strong>
-            <a class="button button-small button-primary" href="{{ url_for('public.booking_form', room=room.id) }}">Tempah</a>
-          </div>
-        </div>
+  <div class="room-grid featured-room-grid">
+    {% for room in featured_rooms %}{% include "partials/customer_room_card.html" %}{% endfor %}
+  </div>
+</section>
+
+<section class="section facility-section">
+  <div class="section-heading">
+    <div><span class="eyebrow">Keistimewaan kami</span><h2>Kemudahan untuk seisi keluarga</h2></div>
+  </div>
+  <div class="facility-grid">
+    {% for facility in facilities %}
+      <article class="facility-card">
+        <span class="facility-icon" aria-hidden="true">{{ facility.icon }}</span>
+        <h3>{{ facility.name }}</h3>
+        <p>{{ facility.description }}</p>
       </article>
     {% endfor %}
   </div>
 </section>
 
-<section id="peta" class="section map-placeholder">
-  <div>
-    <span class="eyebrow">Peta resort</span>
-    <h2>Mudah cari bilik dan kemudahan</h2>
-    <p>Peta rasmi akan dimasukkan sebagai aset yang boleh dikemas kini melalui Admin Panel.</p>
+<section class="section">
+  <div class="section-heading">
+    <div><span class="eyebrow">Galeri</span><h2>Lihat suasana dan pilihan bilik</h2></div>
+    <a href="{{ url_for('public.gallery') }}">Buka galeri →</a>
   </div>
-  <img src="{{ map_image }}" alt="Peta dan kemudahan resort">
+  <div class="gallery-grid gallery-preview-grid">
+    {% for item in gallery_preview %}
+      <a class="gallery-card" href="{{ url_for('public.room_detail', room_id=item.room_id) if item.room_id else url_for('public.gallery', kategori=item.category) }}">
+        <img src="{{ item.image.path }}" alt="{{ item.image.alt }}" width="{{ item.image.width }}" height="{{ item.image.height }}" loading="lazy" decoding="async" sizes="(max-width: 620px) 50vw, 33vw" data-image-fallback="{{ item.image.fallback }}"{% if item.image.srcset %} srcset="{{ item.image.srcset }}"{% endif %}>
+        <span><strong>{{ item.title }}</strong><small>{{ item.caption }}</small></span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section home-map-section">
+  <div class="section-heading">
+    <div><span class="eyebrow">Peta resort</span><h2>Kenali kawasan sebelum tiba</h2></div>
+    <a href="{{ url_for('public.resort_map') }}">Peta penuh →</a>
+  </div>
+  {% include "partials/resort_map_svg.html" %}
+</section>
+
+<section class="section faq-preview-section">
+  <div class="section-heading">
+    <div><span class="eyebrow">Soalan lazim</span><h2>Maklumat sebelum berkunjung</h2></div>
+    <a href="{{ url_for('public.faq') }}">Semua FAQ →</a>
+  </div>
+  <div class="faq-list">
+    {% for faq in faq_preview %}
+      <details class="faq-item" {% if loop.first %}open{% endif %}>
+        <summary>{{ faq.question }}</summary><p>{{ faq.answer }}</p>
+      </details>
+    {% else %}
+      <div class="content-empty"><strong>Soalan lazim akan ditambah</strong><span>Hubungi pihak resort jika anda memerlukan bantuan.</span></div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section google-map-section">
+  <div>
+    <span class="eyebrow">Google Maps</span>
+    <h2>Rancang perjalanan anda</h2>
+    <p>Gunakan peta untuk merancang perjalanan anda ke resort.</p>
+    {% if google_maps.external_url %}<a class="button button-secondary" href="{{ google_maps.external_url }}" target="_blank" rel="noopener">Buka Google Maps</a>{% endif %}
+  </div>
+  {% if google_maps.embed_url %}
+    <iframe src="{{ google_maps.embed_url }}" title="Lokasi D'Risa Impiana di Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  {% else %}
+    <div class="content-empty map-setting-empty"><strong>Lokasi Google Maps belum tersedia</strong><span>Sila hubungi pihak resort untuk panduan perjalanan.</span></div>
+  {% endif %}
+</section>
+
+<section class="section whatsapp-cta">
+  <div><span class="eyebrow">Perlukan bantuan?</span><h2>{{ site.whatsapp_cta_title }}</h2><p>{{ site.whatsapp_cta_body }}</p></div>
+  {% if whatsapp.url %}<a class="button button-whatsapp" href="{{ whatsapp.url }}" target="_blank" rel="noopener">Mulakan perbualan</a>{% else %}<span class="contact-unavailable">WhatsApp belum tersedia.</span>{% endif %}
 </section>
 {% endblock %}

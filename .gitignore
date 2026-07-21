@@ -1,4 +1,6 @@
 .DS_Store
+**/.DS_Store
+._*
 .env
 .venv/
 __pycache__/
@@ -18,4 +20,3 @@ public/images/facilities/*
 public/images/gallery/*
 !public/images/gallery/.gitkeep
 !public/images/gallery/placeholder.svg
-

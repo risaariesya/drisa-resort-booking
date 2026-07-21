@@ -6,45 +6,65 @@
   <meta name="theme-color" content="#9a3412">
   <meta name="csrf-token" content="{{ csrf_token }}">
   <title>{% block title %}{{ resort_name }}{% endblock %}</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <link rel="icon" href="{{ url_for('favicon') }}?v={{ asset_version }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css', v=asset_version) }}">
   {% block head %}{% endblock %}
 </head>
-<body>
+<body class="customer-site">
+  {% set site_data = site if site is defined else {} %}
+  <a class="skip-link" href="#main-content">Langkau ke kandungan utama</a>
   <div class="app-shell">
     <header class="site-header">
-      <a href="{{ url_for('public.home') }}" class="brand" aria-label="Halaman utama">
+      <a href="{{ url_for('public.home') }}" class="brand" aria-label="{{ site_data.get('resort_name', resort_name) }} — halaman utama">
         <span class="brand-mark">D</span>
-        <span><strong>D'RISA IMPIANA</strong><small>Resort mesra keluarga</small></span>
+        <span><strong>{{ site_data.get('resort_name', resort_name)|upper }}</strong><small>{{ site_data.get('tagline', resort_tagline) }}</small></span>
       </a>
-      <div class="header-actions">
+      <div class="site-header-end">
+        <nav class="desktop-nav" aria-label="Navigasi pelanggan">
+          <a href="{{ url_for('public.room_listing') }}" {% if request.endpoint in ['public.room_listing', 'public.room_detail'] %}aria-current="page"{% endif %}>Bilik</a>
+          <a href="{{ url_for('public.gallery') }}" {% if request.endpoint == 'public.gallery' %}aria-current="page"{% endif %}>Galeri</a>
+          <a href="{{ url_for('public.resort_map') }}" {% if request.endpoint == 'public.resort_map' %}aria-current="page"{% endif %}>Peta</a>
+          <a href="{{ url_for('public.faq') }}" {% if request.endpoint == 'public.faq' %}aria-current="page"{% endif %}>FAQ</a>
+        </nav>
         {% if current_user %}
-          <span class="user-chip">{{ current_user.name }}</span>
-          {% if current_user.is_staff %}
-            <a class="button button-small button-ghost" href="{{ url_for('admin.dashboard') }}">Admin</a>
-          {% endif %}
-          <form method="post" action="{{ url_for('auth.logout') }}">
-            <input type="hidden" name="_csrf" value="{{ csrf_token }}">
-            <button class="button button-small button-ghost" type="submit">Keluar</button>
-          </form>
-        {% else %}
-          <a class="button button-small button-ghost" href="{{ url_for('auth.login') }}">Login</a>
+          <div class="header-actions customer-session-actions">
+            <span class="user-chip">{{ current_user.name }}</span>
+            {% if current_user.is_staff %}<a class="button button-small button-ghost" href="{{ url_for('admin.dashboard') }}">Operasi</a>{% endif %}
+            <form method="post" action="{{ url_for('auth.logout') }}">
+              <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+              <button class="button button-small button-ghost" type="submit">Keluar</button>
+            </form>
+          </div>
         {% endif %}
       </div>
     </header>
 
-    <main class="main-content">
+    <main class="main-content" id="main-content" tabindex="-1">
       {% include "partials/flashes.html" %}
       {% block content %}{% endblock %}
     </main>
 
+    <footer class="site-footer">
+      <div>
+        <strong>{{ site_data.get('resort_name', resort_name) }}</strong>
+        <p>{{ site_data.get('footer_description', '') }}</p>
+      </div>
+      <nav aria-label="Pautan footer">
+        <a href="{{ url_for('public.room_listing') }}">Semua bilik</a>
+        <a href="{{ url_for('public.gallery') }}">Galeri</a>
+        <a href="{{ url_for('public.announcements') }}">Pengumuman</a>
+        <a href="{{ url_for('public.faq') }}">FAQ</a>
+      </nav>
+    </footer>
+
     <nav class="bottom-nav" aria-label="Navigasi utama">
-      <a href="{{ url_for('public.home') }}"><span>⌂</span>Utama</a>
-      <a href="{{ url_for('public.home') }}#bilik"><span>▤</span>Katalog</a>
-      <a href="{{ url_for('public.home') }}#peta"><span>⌖</span>Peta</a>
-      <a href="{{ url_for('public.booking_form') }}"><span>✓</span>Tempah</a>
+      <a href="{{ url_for('public.home') }}" {% if request.endpoint == 'public.home' %}aria-current="page"{% endif %}><span>⌂</span>Utama</a>
+      <a href="{{ url_for('public.room_listing') }}" {% if request.endpoint in ['public.room_listing', 'public.room_detail'] %}aria-current="page"{% endif %}><span>▤</span>Bilik</a>
+      <a href="{{ url_for('public.gallery') }}" {% if request.endpoint == 'public.gallery' %}aria-current="page"{% endif %}><span>▧</span>Galeri</a>
+      <a href="{{ url_for('public.resort_map') }}" {% if request.endpoint == 'public.resort_map' %}aria-current="page"{% endif %}><span>⌖</span>Peta</a>
     </nav>
   </div>
+  <script src="{{ url_for('static', filename='js/customer-images.js', v=asset_version) }}" defer></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>
-

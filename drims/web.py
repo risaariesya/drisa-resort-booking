@@ -6,7 +6,7 @@ from flask import abort, g, request, session
 from drims.models.enums import BOOKING_STATUS_LABELS, PAYMENT_STATUS_LABELS
 from drims.services.resorts import get_default_resort
 from drims.services.auth import load_current_user
-from drims.services.settings import get_setting
+from drims.services.features import customer_booking_enabled
 
 
 ROOM_STATUS_LABELS = {
@@ -22,6 +22,18 @@ def register_web_helpers(app):
     @app.before_request
     def prepare_request():
         load_current_user()
+        if (
+            request.method in {"POST", "PUT", "PATCH", "DELETE"}
+            and not customer_booking_enabled()
+            and request.endpoint
+            in {
+                "auth.login",
+                "auth.register",
+                "public.booking_form",
+                "public.availability_api",
+            }
+        ):
+            abort(403, "Fungsi pelanggan ini belum dibuka.")
         if "csrf_token" not in session:
             session["csrf_token"] = secrets.token_urlsafe(32)
         if request.method in {"POST", "PUT", "PATCH", "DELETE"}:
@@ -33,17 +45,16 @@ def register_web_helpers(app):
 
     @app.context_processor
     def inject_globals():
+        resort = get_default_resort(required=False)
         return {
             "current_user": g.current_user,
             "csrf_token": session.get("csrf_token"),
             "booking_status_labels": BOOKING_STATUS_LABELS,
             "payment_status_labels": PAYMENT_STATUS_LABELS,
             "room_status_labels": ROOM_STATUS_LABELS,
-            "resort_name": (
-                get_default_resort(required=False).name
-                if get_default_resort(required=False)
-                else "D'Risa Impiana Resort"
-            ),
+            "resort_name": resort.name if resort else "D'Risa Impiana Resort",
+            "resort_tagline": resort.tagline if resort else "",
+            "asset_version": app.config["STATIC_ASSET_VERSION"],
             "today": date.today(),
         }
 

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Bilik · {{ resort_name }}{% endblock %}
+{% block content %}
+<header class="customer-page-header">
+  <span class="eyebrow">Katalog rasmi</span>
+  <h1>Pilih penginapan anda</h1>
+  <p>Bandingkan harga, kapasiti dan kemudahan untuk memilih penginapan yang sesuai.</p>
+</header>
+
+<nav class="customer-filter-pills" aria-label="Tapis jenis bilik">
+  <a class="{{ 'active' if not active_room_type }}" href="{{ url_for('public.room_listing') }}" {% if not active_room_type %}aria-current="page"{% endif %}>Semua ({{ total_rooms }})</a>
+  {% for room_type in room_types %}
+    <a class="{{ 'active' if active_room_type == room_type }}" href="{{ url_for('public.room_listing', jenis=room_type) }}" {% if active_room_type == room_type %}aria-current="page"{% endif %}>{{ room_type }}</a>
+  {% endfor %}
+</nav>
+
+<div class="listing-summary"><strong>{{ rooms|length }} bilik</strong><span>Harga dipaparkan untuk satu malam</span></div>
+
+<section class="room-grid customer-listing-grid" aria-label="Senarai bilik">
+  {% for room in rooms %}
+    {% include "partials/customer_room_card.html" %}
+  {% else %}
+    <div class="content-empty"><strong>Tiada bilik dalam kategori ini</strong><span>Pilih kategori lain untuk meneruskan.</span></div>
+  {% endfor %}
+</section>
+
+<section class="phase-placeholder-bar">
+  <div><strong>Tempahan dalam talian belum dibuka</strong><span>Tempahan dalam talian akan dibuka tidak lama lagi.</span></div>
+  {% if whatsapp.url %}<a class="button button-whatsapp" href="{{ whatsapp.url }}" target="_blank" rel="noopener">Tanya melalui WhatsApp</a>{% endif %}
+</section>
+{% endblock %}

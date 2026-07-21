@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Akan Datang · {{ site.resort_name }}{% endblock %}
+{% block content %}
+<section class="coming-soon-panel" aria-labelledby="coming-soon-title">
+  <span class="eyebrow">Akan datang</span>
+  <h1 id="coming-soon-title">Tempahan dalam talian akan dibuka tidak lama lagi</h1>
+  <p>Buat masa ini, anda boleh meneroka bilik, kemudahan dan galeri resort.</p>
+  <a class="button button-primary" href="{{ url_for('public.room_listing') }}">Lihat Bilik</a>
+</section>
+{% endblock %}

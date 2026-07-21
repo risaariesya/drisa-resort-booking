@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from flask import Flask
+from flask import Flask, send_from_directory
 
 from drims.config import Config
 from drims.extensions import db, migrate
@@ -15,6 +15,15 @@ def create_app(config_object=Config):
         template_folder="templates",
     )
     app.config.from_object(config_object)
+
+    from drims.security import (
+        register_security_headers,
+        static_asset_version,
+        validate_runtime_config,
+    )
+
+    validate_runtime_config(app)
+    app.config["STATIC_ASSET_VERSION"] = static_asset_version(app.static_folder)
 
     Path(app.instance_path).mkdir(parents=True, exist_ok=True)
     Path(app.config["BACKUP_DIRECTORY"]).mkdir(parents=True, exist_ok=True)
@@ -44,5 +53,13 @@ def create_app(config_object=Config):
     from drims.web import register_web_helpers
 
     register_web_helpers(app)
+
+    register_security_headers(app)
+
+    @app.get("/favicon.ico")
+    def favicon():
+        return send_from_directory(
+            app.static_folder, "favicon.svg", mimetype="image/svg+xml"
+        )
 
     return app

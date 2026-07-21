@@ -3,7 +3,7 @@ import hashlib
 import json
 
 from cryptography.fernet import Fernet
-from flask import current_app
+from flask import current_app, g, has_request_context
 
 from drims.extensions import db
 from drims.models import Setting
@@ -15,26 +15,50 @@ def _fernet():
     return Fernet(base64.urlsafe_b64encode(digest))
 
 
-def _query(key):
-    resort = get_default_resort(required=False)
-    if resort is None:
-        return None
-    return Setting.query.filter_by(resort_id=resort.id, key=key).first()
+def _decode_setting(setting, default=None):
+    value = setting.value_json
+    if not setting.is_secret:
+        return value
+    try:
+        ciphertext = value["ciphertext"]
+        raw = _fernet().decrypt(ciphertext.encode("ascii")).decode("utf-8")
+        return json.loads(raw)
+    except (KeyError, TypeError, ValueError):
+        return default
+
+
+def get_settings(keys, resort=None):
+    """Load a set of keys in one query and reuse them for the current request."""
+    keys = tuple(dict.fromkeys(keys))
+    resort = resort or get_default_resort(required=False)
+    if resort is None or not keys:
+        return {key: None for key in keys}
+
+    if has_request_context():
+        all_caches = getattr(g, "_drims_settings_cache", None)
+        if all_caches is None:
+            all_caches = {}
+            g._drims_settings_cache = all_caches
+        cache = all_caches.setdefault(str(resort.id), {"loaded": set(), "values": {}})
+        missing = [key for key in keys if key not in cache["loaded"]]
+    else:
+        cache = {"loaded": set(), "values": {}}
+        missing = list(keys)
+
+    if missing:
+        records = Setting.query.filter(
+            Setting.resort_id == resort.id, Setting.key.in_(missing)
+        ).all()
+        found = {record.key: _decode_setting(record) for record in records}
+        for key in missing:
+            cache["values"][key] = found.get(key)
+            cache["loaded"].add(key)
+    return {key: cache["values"].get(key) for key in keys}
 
 
 def get_setting(key, default=None):
-    setting = _query(key)
-    if not setting:
-        return default
-    value = setting.value_json
-    if setting.is_secret:
-        try:
-            ciphertext = value["ciphertext"]
-            raw = _fernet().decrypt(ciphertext.encode("ascii")).decode("utf-8")
-            return json.loads(raw)
-        except (KeyError, TypeError, ValueError):
-            return default
-    return value
+    value = get_settings((key,)).get(key)
+    return default if value is None else value
 
 
 def set_setting(
@@ -62,9 +86,13 @@ def set_setting(
         setting.value_json = {"ciphertext": ciphertext}
     else:
         setting.value_json = value
+    if has_request_context() and hasattr(g, "_drims_settings_cache"):
+        cache = g._drims_settings_cache.get(str(resort.id))
+        if cache:
+            cache["values"][key] = value
+            cache["loaded"].add(key)
     return setting
 
 
 def setting_is_configured(key):
-    setting = _query(key)
-    return bool(setting and setting.value_json not in (None, "", {}))
+    return get_setting(key) not in (None, "", {})

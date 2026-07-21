@@ -9,7 +9,15 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
 
+def _env_bool(name, default=False):
+    value = os.environ.get(name)
+    if value is None:
+        return default
+    return value.strip().lower() in {"1", "true", "yes", "on"}
+
+
 class Config:
+    ENVIRONMENT = os.environ.get("DRIMS_ENV", "development").strip().lower()
     SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-change-before-production")
     CHECKIN_CODE_SECRET = os.environ.get("CHECKIN_CODE_SECRET", SECRET_KEY)
     SQLALCHEMY_DATABASE_URI = os.environ.get(
@@ -20,7 +28,10 @@ class Config:
     SQLALCHEMY_ENGINE_OPTIONS = {
         "pool_pre_ping": True,
     }
-    DEBUG = os.environ.get("FLASK_DEBUG", "0") == "1"
+    DEBUG = _env_bool("FLASK_DEBUG", False)
+    FEATURE_CUSTOMER_BOOKING_ENABLED = _env_bool(
+        "FEATURE_CUSTOMER_BOOKING_ENABLED", False
+    )
     BASE_URL = os.environ.get("DRIMS_BASE_URL", "http://127.0.0.1:5000")
     BACKUP_DIRECTORY = os.environ.get(
         "BACKUP_DIRECTORY", str(BASE_DIR / "var" / "backups")
@@ -31,5 +42,5 @@ class Config:
     PERMANENT_SESSION_LIFETIME = timedelta(days=30)
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"
-    SESSION_COOKIE_SECURE = os.environ.get("COOKIE_SECURE", "0") == "1"
+    SESSION_COOKIE_SECURE = _env_bool("COOKIE_SECURE", ENVIRONMENT == "production")
     MAX_CONTENT_LENGTH = 8 * 1024 * 1024

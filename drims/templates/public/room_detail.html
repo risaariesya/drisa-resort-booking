@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ room.name }} · {{ resort_name }}{% endblock %}
+{% block content %}
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="{{ url_for('public.home') }}">Utama</a><span>/</span><a href="{{ url_for('public.room_listing') }}">Bilik</a><span>/</span><strong>{{ room.name }}</strong>
+</nav>
+
+<section class="room-detail-hero">
+  <div class="room-detail-gallery">
+    {% for image in gallery %}
+      <figure class="room-detail-image {{ 'room-detail-image-main' if loop.first }}">
+        <img src="{{ image.path }}" alt="{{ image.alt }}" width="{{ image.width }}" height="{{ image.height }}" loading="{{ 'eager' if loop.first else 'lazy' }}" decoding="async" sizes="(max-width: 850px) 100vw, 65vw" data-image-fallback="{{ image.fallback }}"{% if loop.first %} fetchpriority="high"{% endif %}{% if image.srcset %} srcset="{{ image.srcset }}"{% endif %}>
+        <figcaption>{{ image.label }}</figcaption>
+      </figure>
+    {% endfor %}
+  </div>
+  <aside class="room-booking-summary">
+    <span class="room-type-chip static-chip">{{ room.room_type }}</span>
+    <h1>{{ room.name }}</h1>
+    <p>{{ room.description }}</p>
+    <div class="detail-price"><small>Harga semalam</small><strong>{{ room.nightly_rate_cents|money }}</strong></div>
+    <dl class="room-detail-facts">
+      <div><dt>Kapasiti</dt><dd>{{ room.max_adults }} dewasa{% if room.max_children %}, {{ room.max_children }} kanak-kanak{% endif %}</dd></div>
+      <div><dt>Katil</dt><dd>{{ room.beds }}</dd></div>
+      <div><dt>Tandas</dt><dd>{{ room.toilet_type }}</dd></div>
+    </dl>
+    <button class="button button-primary button-block phase-disabled" type="button" disabled aria-disabled="true">Tempahan dalam talian akan dibuka tidak lama lagi</button>
+    {% if whatsapp.url %}<a class="button button-whatsapp button-block" href="{{ whatsapp.url }}" target="_blank" rel="noopener">Tanya tentang {{ room.name }}</a>{% endif %}
+  </aside>
+</section>
+
+<section class="section room-facilities-section">
+  <div class="section-heading"><div><span class="eyebrow">Kemudahan bilik</span><h2>Apa yang tersedia</h2></div></div>
+  {% if room.features %}
+    <ul class="detail-feature-list">{% for feature in room.features %}<li><span>✓</span>{{ feature }}</li>{% endfor %}</ul>
+  {% else %}
+    <div class="content-empty"><strong>Maklumat kemudahan tambahan belum tersedia</strong><span>Hubungi pihak resort jika anda memerlukan maklumat lanjut.</span></div>
+  {% endif %}
+</section>
+
+<div class="detail-back-link"><a href="{{ url_for('public.room_listing') }}">← Kembali ke semua bilik</a></div>
+{% endblock %}

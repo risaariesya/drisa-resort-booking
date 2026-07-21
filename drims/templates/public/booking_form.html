@@ -71,7 +71,7 @@
     <div class="choice-grid">
       <label class="choice-card">
         <input type="radio" name="payment_option" value="DEPOSIT" {% if request.form.get('payment_option', 'DEPOSIT') == 'DEPOSIT' %}checked{% endif %}>
-        <span><strong>Deposit {{ deposit_percent }}%</strong><small>Bayaran direkod secara manual oleh Admin.</small></span>
+        <span><strong>Deposit {{ deposit_percent }}%</strong><small>Bayaran akan disahkan oleh pihak resort.</small></span>
       </label>
       <label class="choice-card">
         <input type="radio" name="payment_option" value="FULL" {% if request.form.get('payment_option') == 'FULL' %}checked{% endif %}>
@@ -89,5 +89,4 @@
   <p class="form-help center">Status awal: Menunggu pengesahan. Anda boleh terus menghubungi resort melalui WhatsApp selepas menghantar.</p>
 </form>
 {% endblock %}
-{% block scripts %}<script src="{{ url_for('static', filename='js/booking.js') }}" defer></script>{% endblock %}
-
+{% block scripts %}<script src="{{ url_for('static', filename='js/booking.js', v=asset_version) }}" defer></script>{% endblock %}

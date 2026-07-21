@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Peta Resort · {{ resort_name }}{% endblock %}
+{% block content %}
+<header class="customer-page-header">
+  <span class="eyebrow">Peta resort</span>
+  <h1>Kenali susun atur D'Risa</h1>
+  <p>Gunakan peta ini untuk mengenali lokasi bilik, kemudahan dan aktiviti resort.</p>
+</header>
+
+<section class="resort-map-page">
+  {% include "partials/resort_map_svg.html" %}
+  <aside class="map-legend-card">
+    <h2>Petunjuk</h2>
+    <ul>
+      <li><span class="legend-dot legend-room"></span>Bilik</li>
+      <li><span class="legend-dot legend-facility"></span>Kemudahan</li>
+      <li><span class="legend-dot legend-activity"></span>Aktiviti</li>
+      <li><span class="legend-dot legend-entrance"></span>Pintu masuk</li>
+    </ul>
+    <p>Ketik penanda bilik untuk melihat maklumat penginapan yang tersedia.</p>
+  </aside>
+</section>
+
+{% if map_markers %}
+<section class="section marker-directory">
+  <div class="section-heading"><div><span class="eyebrow">Direktori peta</span><h2>Bilik dan kemudahan</h2></div></div>
+  <div class="marker-directory-grid">
+    {% for marker in map_markers %}
+      {% set marker_room = room_by_code.get(marker.room_code) if marker.room_code else none %}
+      <article><span class="marker-type-label">{{ {'room': 'Bilik', 'facility': 'Kemudahan', 'activity': 'Aktiviti', 'entrance': 'Pintu masuk'}.get(marker.type, 'Lokasi') }}</span><h3>{{ marker.label }}</h3>{% if marker.description %}<p>{{ marker.description }}</p>{% endif %}{% if marker_room %}<a href="{{ url_for('public.room_detail', room_id=marker_room.id) }}">Lihat bilik →</a>{% endif %}</article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}
