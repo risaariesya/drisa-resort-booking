@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Login pelanggan · DRIMS{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <span class="eyebrow">Akaun pelanggan</span>
+  <h1>Selamat kembali</h1>
+  <p>Login menggunakan nombor telefon dan PIN.</p>
+  <form method="post">
+    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+    <input type="hidden" name="next" value="{{ request.args.get('next', '') }}">
+    <label>Nombor telefon<input type="tel" name="phone" autocomplete="tel" required autofocus></label>
+    <label>PIN<input type="password" name="pin" inputmode="numeric" autocomplete="current-password" required></label>
+    <button class="button button-primary button-block" type="submit">Login</button>
+  </form>
+  <div class="auth-links">
+    <a href="{{ url_for('auth.register') }}">Daftar akaun</a>
+    {% if recovery %}<a href="{{ url_for('auth.forgot_pin') }}">Lupa PIN</a>{% endif %}
+  </div>
+</section>
+{% endblock %}
+

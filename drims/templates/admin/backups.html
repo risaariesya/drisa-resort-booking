@@ -1,0 +1,47 @@
+{% extends "admin/base.html" %}
+{% block title %}Backup{% endblock %}
+{% block page_title %}Backup dan export{% endblock %}
+{% block content %}
+<section class="action-strip">
+  <form method="post" action="{{ url_for('admin.backup_now') }}">
+    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+    <button class="button button-primary" type="submit">Backup Sekarang</button>
+  </form>
+  <a class="button button-secondary" href="{{ url_for('admin.export_data', export_format='json') }}">Export JSON</a>
+  <a class="button button-secondary" href="{{ url_for('admin.export_data', export_format='csv') }}">Export CSV</a>
+  <a class="button button-ghost" href="{{ url_for('admin.settings') }}">Konfigurasi Google Drive</a>
+</section>
+<div class="notice">Export manual tersedia. Automasi dump/restore PostgreSQL dan Google Drive ditangguhkan daripada skop teras Fasa 2.</div>
+<section class="admin-card">
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Tarikh & masa</th><th>Jenis</th><th>Status</th><th>Lokasi</th><th>Fail</th><th>Saiz</th><th>Tindakan Owner</th></tr></thead>
+      <tbody>
+      {% for record in records %}
+        <tr>
+          <td>{{ record.started_at|datetime_ms }}<small>Selesai: {{ record.completed_at|datetime_ms }}</small></td>
+          <td>{{ record.backup_type }}<small>{{ record.format }}</small></td>
+          <td><span class="{{ 'ok-pill' if record.status == 'SUCCESS' else 'warning-pill' }}">{{ record.status }}</span>{% if record.error_message %}<small>{{ record.error_message }}</small>{% endif %}</td>
+          <td>{{ record.location }}</td>
+          <td>{{ record.file_name or '—' }}<small>{{ record.checksum_sha256[:12] ~ '…' if record.checksum_sha256 else '' }}</small></td>
+          <td>{{ '%.1f KB'|format(record.file_size_bytes / 1024) if record.file_size_bytes else '—' }}</td>
+          <td>
+            {% if record.status == 'SUCCESS' and record.file_name and record.backup_type != 'RESTORE' %}
+              <details>
+                <summary class="danger-link">Restore</summary>
+                <form class="restore-form" method="post" action="{{ url_for('admin.restore_backup', record_id=record.id) }}">
+                  <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+                  <input name="confirmation" placeholder="Taip RESTORE" required>
+                  <input type="password" name="pin" inputmode="numeric" placeholder="PIN Owner" required>
+                  <button class="button button-small button-danger" type="submit">Sahkan Restore</button>
+                </form>
+              </details>
+            {% else %}—{% endif %}
+          </td>
+        </tr>
+      {% else %}<tr><td colspan="7" class="empty">Belum ada rekod backup.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

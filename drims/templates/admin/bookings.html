@@ -1,0 +1,37 @@
+{% extends "admin/base.html" %}
+{% block title %}Tempahan{% endblock %}
+{% block page_title %}Pengurusan tempahan{% endblock %}
+{% block content %}
+<form class="admin-card" method="get">
+  <label>Cari untuk Reception <small>(kod check-in, nama atau nombor telefon)</small>
+    <input name="q" value="{{ search or '' }}" placeholder="Contoh: DR12AB34CD atau 0123456789">
+  </label>
+  {% if active_status %}<input type="hidden" name="status" value="{{ active_status }}">{% endif %}
+  <button class="button button-primary" type="submit">Cari tempahan</button>
+</form>
+<nav class="filter-tabs">
+  <a class="{% if not active_status %}active{% endif %}" href="{{ url_for('admin.bookings') }}">Semua</a>
+  {% for value, label in booking_status_labels.items() %}<a class="{% if active_status == value %}active{% endif %}" href="{{ url_for('admin.bookings', status=value) }}">{{ label }}</a>{% endfor %}
+</nav>
+<section class="admin-card">
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Rujukan</th><th>Pelanggan</th><th>Bilik</th><th>Tarikh</th><th>Bayaran</th><th>Status</th></tr></thead>
+      <tbody>
+      {% for booking in bookings %}
+        <tr>
+          <td><a href="{{ url_for('admin.booking_detail', booking_id=booking.id) }}"><strong>{{ booking.reference }}</strong></a><small>{{ booking.created_at|datetime_ms }}</small></td>
+          <td>{{ booking.guest_name }}<small>{{ booking.guest_phone }}</small></td>
+          <td>{{ booking.items[0].room_name_snapshot }}</td>
+          <td>{{ booking.checkin_date|date_ms }}<small>hingga {{ booking.checkout_date|date_ms }}</small></td>
+          <td>{{ booking.paid_cents|money }}<small>daripada {{ booking.total_cents|money }}</small></td>
+          <td><span class="status status-{{ booking.status|lower }}">{{ booking_status_labels[booking.status] }}</span></td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6" class="empty">Tiada tempahan dalam kategori ini.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

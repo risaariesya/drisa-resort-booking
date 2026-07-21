@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Tempahan · {{ resort_name }}{% endblock %}
+{% block content %}
+<section class="page-intro">
+  <span class="eyebrow">Tempahan pelanggan</span>
+  <h1>Semak tarikh dan tempah bilik</h1>
+  <p>Tempahan akan dihantar kepada pihak resort untuk pengesahan. Tiada bayaran dalam talian diperlukan buat masa ini.</p>
+</section>
+
+<form method="post" class="form-card" id="booking-form">
+  <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+  <div class="form-section">
+    <h2>1. Tarikh penginapan</h2>
+    <div class="form-grid two">
+      <label>Tarikh masuk
+        <input type="date" name="checkin_date" id="checkin" min="{{ today.isoformat() }}" value="{{ request.form.get('checkin_date', '') }}" required>
+      </label>
+      <label>Tarikh keluar
+        <input type="date" name="checkout_date" id="checkout" min="{{ today.isoformat() }}" value="{{ request.form.get('checkout_date', '') }}" required>
+      </label>
+    </div>
+    <p id="availability-message" class="form-help">Pilih tarikh untuk menyemak bilik yang tersedia.</p>
+  </div>
+
+  <div class="form-section">
+    <h2>2. Bilik dan tetamu</h2>
+    <label>Pilihan bilik
+      <select name="room_id" id="room-select" required>
+        <option value="">Pilih bilik</option>
+        {% for room in rooms %}
+          <option value="{{ room.id }}" data-rate="{{ room.nightly_rate_cents }}" data-max-adults="{{ room.max_adults }}" {% if selected_room_id == room.id or request.form.get('room_id')|int == room.id %}selected{% endif %}>
+            {{ room.name }} · {{ room.room_type }} · {{ room.nightly_rate_cents|money }}
+          </option>
+        {% endfor %}
+      </select>
+    </label>
+    <div class="form-grid two">
+      <label>Dewasa
+        <select name="adults" id="adults">
+          {% for count in range(1, 7) %}<option value="{{ count }}" {% if request.form.get('adults', '2')|int == count %}selected{% endif %}>{{ count }} orang</option>{% endfor %}
+        </select>
+      </label>
+      <label>Kanak-kanak
+        <select name="children">
+          {% for count in range(0, 7) %}<option value="{{ count }}" {% if request.form.get('children', '0')|int == count %}selected{% endif %}>{{ count }} orang</option>{% endfor %}
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <h2>3. Maklumat penempah</h2>
+    <label>Nama penuh
+      <input type="text" name="guest_name" value="{{ request.form.get('guest_name', current_user.name if current_user and current_user.role == 'CUSTOMER' else '') }}" autocomplete="name" required>
+    </label>
+    <div class="form-grid two">
+      <label>Nombor telefon
+        <input type="tel" name="guest_phone" value="{{ request.form.get('guest_phone', current_user.phone if current_user and current_user.role == 'CUSTOMER' else '') }}" autocomplete="tel" placeholder="0123456789" required>
+      </label>
+      <label>E-mel <small>(pilihan)</small>
+        <input type="email" name="guest_email" value="{{ request.form.get('guest_email', current_user.email if current_user and current_user.role == 'CUSTOMER' and current_user.email else '') }}" autocomplete="email">
+      </label>
+    </div>
+    <label>Catatan <small>(pilihan)</small>
+      <textarea name="notes" rows="3" placeholder="Keperluan keluarga atau pertanyaan">{{ request.form.get('notes', '') }}</textarea>
+    </label>
+  </div>
+
+  <div class="form-section">
+    <h2>4. Pilihan bayaran</h2>
+    <div class="choice-grid">
+      <label class="choice-card">
+        <input type="radio" name="payment_option" value="DEPOSIT" {% if request.form.get('payment_option', 'DEPOSIT') == 'DEPOSIT' %}checked{% endif %}>
+        <span><strong>Deposit {{ deposit_percent }}%</strong><small>Bayaran direkod secara manual oleh Admin.</small></span>
+      </label>
+      <label class="choice-card">
+        <input type="radio" name="payment_option" value="FULL" {% if request.form.get('payment_option') == 'FULL' %}checked{% endif %}>
+        <span><strong>Bayaran penuh</strong><small>Ikut arahan bayaran selepas pengesahan.</small></span>
+      </label>
+    </div>
+  </div>
+
+  <div id="price-preview" class="price-preview" hidden>
+    <span>Anggaran jumlah</span>
+    <strong id="estimated-total">RM 0.00</strong>
+    <small id="estimate-detail"></small>
+  </div>
+  <button type="submit" class="button button-primary button-block">Hantar tempahan</button>
+  <p class="form-help center">Status awal: Menunggu pengesahan. Anda boleh terus menghubungi resort melalui WhatsApp selepas menghantar.</p>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/booking.js') }}" defer></script>{% endblock %}
+

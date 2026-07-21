@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Daftar akaun · DRIMS{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <span class="eyebrow">Akaun pelanggan</span>
+  <h1>Daftar dengan mudah</h1>
+  <form method="post">
+    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+    <label>Nama penuh<input name="name" value="{{ request.form.get('name', '') }}" autocomplete="name" required></label>
+    <label>Nombor telefon<input type="tel" name="phone" value="{{ request.form.get('phone', '') }}" autocomplete="tel" required></label>
+    <label>E-mel <small>(pilihan, untuk reset PIN)</small><input type="email" name="email" value="{{ request.form.get('email', '') }}" autocomplete="email"></label>
+    <div class="form-grid two">
+      <label>PIN<input type="password" name="pin" inputmode="numeric" autocomplete="new-password" required></label>
+      <label>Ulang PIN<input type="password" name="pin_confirm" inputmode="numeric" autocomplete="new-password" required></label>
+    </div>
+    <p class="form-help">Gunakan 4 hingga 12 digit yang mudah anda ingat tetapi sukar diteka.</p>
+    <button class="button button-primary button-block" type="submit">Cipta akaun</button>
+  </form>
+</section>
+{% endblock %}
+

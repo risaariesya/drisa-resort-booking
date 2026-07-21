@@ -1,0 +1,30 @@
+{% extends "admin/base.html" %}
+{% block title %}Bilik{% endblock %}
+{% block page_title %}Pengurusan bilik{% endblock %}
+{% block content %}
+<div class="notice"><strong>Media boleh dikemas kini tanpa kod.</strong> Ubah laluan gambar pada setiap bilik selepas aset sebenar dimasukkan ke <code>/public/images/rooms/</code>.</div>
+<section class="admin-card">
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Bilik</th><th>Jenis</th><th>Harga</th><th>Kapasiti</th><th>Status</th><th>Sumber data</th><th></th></tr></thead>
+      <tbody>
+      {% for room in rooms %}
+        <tr>
+          <td><strong>{{ room.name }}</strong><small>{{ room.code }}</small></td>
+          <td>{{ room.room_type }}</td>
+          <td>{{ room.nightly_rate_cents|money }}</td>
+          <td>{{ room.max_adults }} dewasa</td>
+          <td><span class="room-status room-status-{{ room.status|lower }}">{{ room_status_labels[room.status] }}</span></td>
+          <td>
+            {% if room.data_conflict %}<span class="warning-pill">Perlu semakan</span>{% else %}<span class="ok-pill">Disahkan katalog</span>{% endif %}
+            <small>{{ room.source_reference }}</small>
+          </td>
+          <td>{% if current_user.is_admin %}<a class="button button-small button-secondary" href="{{ url_for('admin.edit_room', room_id=room.id) }}">Edit</a>{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+

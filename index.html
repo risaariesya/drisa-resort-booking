@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ms">
 <head>
@@ -169,695 +170,695 @@
             </section>
 
             <!-- PAGE 3: PETA RESORT (MAP) -->
-<section id="page-map" class="page-section hidden p-4 space-y-4">
+            <section id="page-map" class="page-section hidden p-4 space-y-4">
 
-    <!-- Tajuk halaman -->
-    <div class="space-y-1">
-        <h2 class="text-lg font-bold text-white flex items-center gap-2">
-            <i class="fa-solid fa-map-location-dot text-amber-500"></i>
-            Peta Interaktif D'Risa
-        </h2>
+                <!-- Tajuk halaman -->
+                <div class="space-y-1">
+                    <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-map-location-dot text-amber-500"></i>
+                        Peta Interaktif D'Risa
+                    </h2>
 
-        <p class="text-xs text-stone-400 leading-relaxed">
-            Ketik pada mana-mana bilik berwarna untuk melihat maklumat lengkap
-            atau membuat tempahan.
-        </p>
-    </div>
-
-    <!-- Bekas luar peta -->
-    <div class="bg-stone-900 border border-stone-800 p-3 rounded-2xl shadow-inner">
-
-        <!-- Peta vertikal -->
-        <div
-            id="resort-map-canvas"
-            class="relative mx-auto overflow-hidden rounded-2xl border border-stone-700 bg-[#f8f7f2] shadow-xl"
-            style="width:100%; max-width:360px; height:680px;"
-        >
-
-            <!-- ======================================== -->
-            <!-- SVG: SUNGAI, JALAN DAN SEMPADAN -->
-            <!-- ======================================== -->
-
-            <svg
-                class="absolute inset-0 w-full h-full pointer-events-none"
-                viewBox="0 0 360 680"
-                preserveAspectRatio="none"
-                xmlns="http://www.w3.org/2000/svg"
-            >
-
-                <!-- Sungai -->
-                <path
-                    d="M -30 72
-                       C 45 58, 115 30, 205 28
-                       C 275 25, 330 40, 395 82"
-                    fill="none"
-                    stroke="#38bdf8"
-                    stroke-width="60"
-                    opacity="0.95"
-                />
-
-                <!-- Corak sungai -->
-                <path
-                    d="M -30 72
-                       C 45 58, 115 30, 205 28
-                       C 275 25, 330 40, 395 82"
-                    fill="none"
-                    stroke="#bae6fd"
-                    stroke-width="4"
-                    stroke-dasharray="12 14"
-                    opacity="0.8"
-                />
-
-                <!-- Jalan utama -->
-                <path
-                    d="M 40 580
-                       C 100 588, 145 555, 170 505
-                       C 205 440, 205 360, 235 285
-                       C 258 230, 284 180, 322 145"
-                    fill="none"
-                    stroke="#e7e5e4"
-                    stroke-width="28"
-                />
-
-                <!-- Garisan tengah jalan -->
-                <path
-                    d="M 40 580
-                       C 100 588, 145 555, 170 505
-                       C 205 440, 205 360, 235 285
-                       C 258 230, 284 180, 322 145"
-                    fill="none"
-                    stroke="#ffffff"
-                    stroke-width="4"
-                    stroke-dasharray="8 10"
-                    opacity="0.8"
-                />
-
-                <!-- Sempadan Flying Fox -->
-                <path
-                    d="M 0 225
-                       L 125 225
-                       Q 140 225 140 205
-                       L 140 82"
-                    fill="none"
-                    stroke="#292524"
-                    stroke-width="3"
-                    stroke-dasharray="8 6"
-                />
-
-                <!-- Sempadan resort kanan -->
-                <path
-                    d="M 360 145
-                       C 328 235, 315 325, 285 420
-                       C 255 520, 210 610, 150 680"
-                    fill="none"
-                    stroke="#292524"
-                    stroke-width="3"
-                    stroke-dasharray="9 7"
-                />
-            </svg>
-
-            <!-- ======================================== -->
-            <!-- SUNGAI -->
-            <!-- ======================================== -->
-
-            <div class="absolute top-[28px] left-[58px] text-sky-950 text-lg font-black italic -rotate-6">
-                River
-            </div>
-
-            <div class="absolute top-[17px] right-[54px] text-sky-950 text-lg font-black italic rotate-3">
-                River
-            </div>
-
-            <!-- ======================================== -->
-            <!-- FLYING FOX -->
-            <!-- ======================================== -->
-
-            <div
-                class="absolute top-[105px] left-[142px]
-                       w-[70px] h-[70px]
-                       bg-rose-200 border border-rose-300
-                       rotate-45 shadow-sm
-                       flex items-center justify-center"
-            >
-                <span class="-rotate-45 text-[10px] leading-tight text-center font-bold text-stone-800">
-                    Flying<br>Fox<br>Area
-                </span>
-            </div>
-
-            <!-- ======================================== -->
-            <!-- DEWAN -->
-            <!-- ======================================== -->
-
-            <div
-                class="absolute top-[105px] right-[23px]
-                       w-[105px] h-[45px]
-                       bg-[#78332d] border border-[#5c2622]
-                       -rotate-[27deg] shadow-md
-                       flex items-center justify-center"
-            >
-                <span class="text-white text-[11px] font-bold">
-                    Dewan
-                </span>
-            </div>
-
-            <!-- ======================================== -->
-            <!-- RISA 6 HINGGA RISA 10 -->
-            <!-- ======================================== -->
-
-            <div
-                class="absolute top-[172px] left-[171px]
-                       rotate-[-45deg] space-y-[2px]"
-            >
-                <button
-                    onclick="openRoomPreview(10)"
-                    class="w-[58px] h-[26px]
-                           bg-amber-700 hover:bg-amber-600
-                           border border-amber-500
-                           text-white text-[9px] font-bold
-                           flex items-center justify-center
-                           transition active:scale-95"
-                >
-                    Risa 10
-                </button>
-
-                <button
-                    onclick="openRoomPreview(9)"
-                    class="w-[58px] h-[26px]
-                           bg-amber-700 hover:bg-amber-600
-                           border border-amber-500
-                           text-white text-[9px] font-bold
-                           flex items-center justify-center
-                           transition active:scale-95"
-                >
-                    Risa 9
-                </button>
-
-                <button
-                    onclick="openRoomPreview(8)"
-                    class="w-[58px] h-[26px]
-                           bg-amber-700 hover:bg-amber-600
-                           border border-amber-500
-                           text-white text-[9px] font-bold
-                           flex items-center justify-center
-                           transition active:scale-95"
-                >
-                    Risa 8
-                </button>
-
-                <button
-                    onclick="openRoomPreview(7)"
-                    class="w-[58px] h-[26px]
-                           bg-orange-700 hover:bg-orange-600
-                           border border-orange-500
-                           text-white text-[9px] font-bold
-                           flex items-center justify-center
-                           transition active:scale-95"
-                >
-                    Risa 7
-                </button>
-
-                <button
-                    onclick="openRoomPreview(6)"
-                    class="w-[58px] h-[26px]
-                           bg-orange-700 hover:bg-orange-600
-                           border border-orange-500
-                           text-white text-[9px] font-bold
-                           flex items-center justify-center
-                           transition active:scale-95"
-                >
-                    Risa 6
-                </button>
-            </div>
-
-            <!-- ======================================== -->
-            <!-- DORM -->
-            <!-- ======================================== -->
-
-            <div class="absolute top-[242px] left-[96px] flex gap-1">
-                <div
-                    class="w-[43px] h-[44px]
-                           bg-purple-500 border border-purple-300
-                           flex flex-col items-center justify-center"
-                >
-                    <span class="text-white text-[9px] font-bold">
-                        Dorm
-                    </span>
-
-                    <span class="text-white text-[9px]">
-                        1
-                    </span>
+                    <p class="text-xs text-stone-400 leading-relaxed">
+                        Ketik pada mana-mana bilik berwarna untuk melihat maklumat lengkap
+                        atau membuat tempahan.
+                    </p>
                 </div>
 
-                <div
-                    class="w-[43px] h-[44px]
-                           bg-purple-500 border border-purple-300
-                           flex flex-col items-center justify-center"
-                >
-                    <span class="text-white text-[9px] font-bold">
-                        Dorm
-                    </span>
+                <!-- Bekas luar peta -->
+                <div class="bg-stone-900 border border-stone-800 p-3 rounded-2xl shadow-inner">
 
-                    <span class="text-white text-[9px]">
-                        2
-                    </span>
+                    <!-- Peta vertikal -->
+                    <div
+                        id="resort-map-canvas"
+                        class="relative mx-auto overflow-hidden rounded-2xl border border-stone-700 bg-[#f8f7f2] shadow-xl"
+                        style="width:100%; max-width:360px; height:680px;"
+                    >
+
+                        <!-- ======================================== -->
+                        <!-- SVG: SUNGAI, JALAN DAN SEMPADAN -->
+                        <!-- ======================================== -->
+
+                        <svg
+                            class="absolute inset-0 w-full h-full pointer-events-none"
+                            viewBox="0 0 360 680"
+                            preserveAspectRatio="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                        >
+
+                            <!-- Sungai -->
+                            <path
+                                d="M -30 72
+                                C 45 58, 115 30, 205 28
+                                C 275 25, 330 40, 395 82"
+                                fill="none"
+                                stroke="#38bdf8"
+                                stroke-width="60"
+                                opacity="0.95"
+                            />
+
+                            <!-- Corak sungai -->
+                            <path
+                                d="M -30 72
+                                C 45 58, 115 30, 205 28
+                                C 275 25, 330 40, 395 82"
+                                fill="none"
+                                stroke="#bae6fd"
+                                stroke-width="4"
+                                stroke-dasharray="12 14"
+                                opacity="0.8"
+                            />
+
+                            <!-- Jalan utama -->
+                            <path
+                                d="M 40 580
+                                C 100 588, 145 555, 170 505
+                                C 205 440, 205 360, 235 285
+                                C 258 230, 284 180, 322 145"
+                                fill="none"
+                                stroke="#e7e5e4"
+                                stroke-width="28"
+                            />
+
+                            <!-- Garisan tengah jalan -->
+                            <path
+                                d="M 40 580
+                                C 100 588, 145 555, 170 505
+                                C 205 440, 205 360, 235 285
+                                C 258 230, 284 180, 322 145"
+                                fill="none"
+                                stroke="#ffffff"
+                                stroke-width="4"
+                                stroke-dasharray="8 10"
+                                opacity="0.8"
+                            />
+
+                            <!-- Sempadan Flying Fox -->
+                            <path
+                                d="M 0 225
+                                L 125 225
+                                Q 140 225 140 205
+                                L 140 82"
+                                fill="none"
+                                stroke="#292524"
+                                stroke-width="3"
+                                stroke-dasharray="8 6"
+                            />
+
+                            <!-- Sempadan resort kanan -->
+                            <path
+                                d="M 360 145
+                                C 328 235, 315 325, 285 420
+                                C 255 520, 210 610, 150 680"
+                                fill="none"
+                                stroke="#292524"
+                                stroke-width="3"
+                                stroke-dasharray="9 7"
+                            />
+                        </svg>
+
+                        <!-- ======================================== -->
+                        <!-- SUNGAI -->
+                        <!-- ======================================== -->
+
+                        <div class="absolute top-[28px] left-[58px] text-sky-950 text-lg font-black italic -rotate-6">
+                            River
+                        </div>
+
+                        <div class="absolute top-[17px] right-[54px] text-sky-950 text-lg font-black italic rotate-3">
+                            River
+                        </div>
+
+                        <!-- ======================================== -->
+                        <!-- FLYING FOX -->
+                        <!-- ======================================== -->
+
+                        <div
+                            class="absolute top-[105px] left-[142px]
+                                w-[70px] h-[70px]
+                                bg-rose-200 border border-rose-300
+                                rotate-45 shadow-sm
+                                flex items-center justify-center"
+                        >
+                            <span class="-rotate-45 text-[10px] leading-tight text-center font-bold text-stone-800">
+                                Flying<br>Fox<br>Area
+                            </span>
+                        </div>
+
+                        <!-- ======================================== -->
+                        <!-- DEWAN -->
+                        <!-- ======================================== -->
+
+                        <div
+                            class="absolute top-[105px] right-[23px]
+                                w-[105px] h-[45px]
+                                bg-[#78332d] border border-[#5c2622]
+                                -rotate-[27deg] shadow-md
+                                flex items-center justify-center"
+                        >
+                            <span class="text-white text-[11px] font-bold">
+                                Dewan
+                            </span>
+                        </div>
+
+                        <!-- ======================================== -->
+                        <!-- RISA 6 HINGGA RISA 10 -->
+                        <!-- ======================================== -->
+
+                        <div
+                            class="absolute top-[172px] left-[171px]
+                                rotate-[-45deg] space-y-[2px]"
+                        >
+                            <button
+                                onclick="openRoomPreview(10)"
+                                class="w-[58px] h-[26px]
+                                    bg-amber-700 hover:bg-amber-600
+                                    border border-amber-500
+                                    text-white text-[9px] font-bold
+                                    flex items-center justify-center
+                                    transition active:scale-95"
+                            >
+                                Risa 10
+                            </button>
+
+                            <button
+                                onclick="openRoomPreview(9)"
+                                class="w-[58px] h-[26px]
+                                    bg-amber-700 hover:bg-amber-600
+                                    border border-amber-500
+                                    text-white text-[9px] font-bold
+                                    flex items-center justify-center
+                                    transition active:scale-95"
+                            >
+                                Risa 9
+                            </button>
+
+                            <button
+                                onclick="openRoomPreview(8)"
+                                class="w-[58px] h-[26px]
+                                    bg-amber-700 hover:bg-amber-600
+                                    border border-amber-500
+                                    text-white text-[9px] font-bold
+                                    flex items-center justify-center
+                                    transition active:scale-95"
+                            >
+                                Risa 8
+                            </button>
+
+                            <button
+                                onclick="openRoomPreview(7)"
+                                class="w-[58px] h-[26px]
+                                    bg-orange-700 hover:bg-orange-600
+                                    border border-orange-500
+                                    text-white text-[9px] font-bold
+                                    flex items-center justify-center
+                                    transition active:scale-95"
+                            >
+                                Risa 7
+                            </button>
+
+                            <button
+                                onclick="openRoomPreview(6)"
+                                class="w-[58px] h-[26px]
+                                    bg-orange-700 hover:bg-orange-600
+                                    border border-orange-500
+                                    text-white text-[9px] font-bold
+                                    flex items-center justify-center
+                                    transition active:scale-95"
+                            >
+                                Risa 6
+                            </button>
+                        </div>
+
+                        <!-- ======================================== -->
+                        <!-- DORM -->
+                        <!-- ======================================== -->
+
+                        <div class="absolute top-[242px] left-[96px] flex gap-1">
+                            <div
+                                class="w-[43px] h-[44px]
+                                    bg-purple-500 border border-purple-300
+                                    flex flex-col items-center justify-center"
+                            >
+                                <span class="text-white text-[9px] font-bold">
+                                    Dorm
+                                </span>
+
+                                <span class="text-white text-[9px]">
+                                    1
+                                </span>
+                            </div>
+
+                            <div
+                                class="w-[43px] h-[44px]
+                                    bg-purple-500 border border-purple-300
+                                    flex flex-col items-center justify-center"
+                            >
+                                <span class="text-white text-[9px] font-bold">
+                                    Dorm
+                                </span>
+
+                                <span class="text-white text-[9px]">
+                                    2
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- ======================================== -->
+                        <!-- RISA 4 DAN RISA 5 -->
+                        <!-- ======================================== -->
+
+                        <div class="absolute top-[286px] left-[158px] rotate-[31deg] space-y-[2px]">
+
+                            <button
+                                onclick="openRoomPreview(5)"
+                                class="w-[49px] h-[25px]
+                                    bg-yellow-700 hover:bg-yellow-600
+                                    border border-yellow-500
+                                    text-white text-[9px] font-bold
+                                    flex items-center justify-center
+                                    transition active:scale-95"
+                            >
+                                Risa 5
+                            </button>
+
+                            <button
+                                onclick="openRoomPreview(4)"
+                                class="w-[49px] h-[25px]
+                                    bg-yellow-700 hover:bg-yellow-600
+                                    border border-yellow-500
+                                    text-white text-[9px] font-bold
+                                    flex items-center justify-center
+                                    transition active:scale-95"
+                            >
+                                Risa 4
+                            </button>
+                        </div>
+
+                        <!-- Bangunan kecil atas kanan -->
+                        <div
+                            class="absolute top-[171px] right-[34px]
+                                w-[45px] h-[45px]
+                                bg-lime-500 border border-lime-600
+                                rotate-[25deg]"
+                        ></div>
+
+                        <!-- ======================================== -->
+                        <!-- POKOK BAHAGIAN ATAS -->
+                        <!-- ======================================== -->
+
+                        <div class="absolute top-[198px] right-[79px] text-2xl">🌳</div>
+                        <div class="absolute top-[227px] right-[85px] text-2xl">🌳</div>
+                        <div class="absolute top-[256px] right-[91px] text-2xl">🌳</div>
+                        <div class="absolute top-[277px] left-[70px] text-2xl">🌳</div>
+                        <div class="absolute top-[254px] left-[188px] text-2xl">🌳</div>
+
+                        <!-- ======================================== -->
+                        <!-- RISA 11 DAN RISA 12 -->
+                        <!-- ======================================== -->
+
+                        <div class="absolute top-[271px] right-[34px] rotate-[25deg] space-y-[2px]">
+
+                            <button
+                                onclick="openRoomPreview(11)"
+                                class="w-[58px] h-[32px]
+                                    bg-orange-700 hover:bg-orange-600
+                                    border border-orange-500
+                                    text-white text-[10px] font-bold
+                                    flex items-center justify-center
+                                    transition active:scale-95"
+                            >
+                                Risa 11
+                            </button>
+
+                            <button
+                                onclick="openRoomPreview(12)"
+                                class="w-[58px] h-[32px]
+                                    bg-orange-700 hover:bg-orange-600
+                                    border border-orange-500
+                                    text-white text-[10px] font-bold
+                                    flex items-center justify-center
+                                    transition active:scale-95"
+                            >
+                                Risa 12
+                            </button>
+                        </div>
+
+                        <!-- ======================================== -->
+                        <!-- TANDAS -->
+                        <!-- ======================================== -->
+
+                        <div
+                            class="absolute top-[338px] right-[47px]
+                                w-[49px] h-[63px]
+                                bg-stone-600 border border-stone-500
+                                rotate-[25deg]
+                                flex items-center justify-center"
+                        >
+                            <span class="text-white text-[10px] font-bold -rotate-90">
+                                Tandas
+                            </span>
+                        </div>
+
+                        <!-- ======================================== -->
+                        <!-- SURAU -->
+                        <!-- ======================================== -->
+
+                        <div
+                            class="absolute top-[329px] left-[98px]
+                                w-[80px] h-[53px]
+                                bg-emerald-700 border border-emerald-800
+                                rotate-[7deg] shadow-md
+                                flex items-center justify-center"
+                        >
+                            <i class="fa-solid fa-mosque text-emerald-200 mr-1"></i>
+
+                            <span class="text-white font-black text-[12px]">
+                                SURAU
+                            </span>
+                        </div>
+
+                        <!-- ======================================== -->
+                        <!-- HALAMAN RUMPUT -->
+                        <!-- ======================================== -->
+
+                        <div
+                            class="absolute top-[359px] left-[167px]
+                                w-[119px] h-[63px]
+                                bg-emerald-200/85 border border-emerald-300
+                                rotate-[27deg]
+                                flex items-center justify-center"
+                        >
+                            <span class="text-emerald-950 text-[12px] font-black text-center">
+                                Halaman<br>Rumput
+                            </span>
+                        </div>
+
+                        <!-- ======================================== -->
+                        <!-- POKOK SEBELAH KIRI -->
+                        <!-- ======================================== -->
+
+                        <div class="absolute top-[245px] left-[20px] text-3xl">🌳</div>
+                        <div class="absolute top-[285px] left-[20px] text-3xl">🌳</div>
+                        <div class="absolute top-[325px] left-[20px] text-3xl">🌳</div>
+
+                        <!-- ======================================== -->
+                        <!-- GAZEBO -->
+                        <!-- ======================================== -->
+
+                        <div
+                            class="absolute top-[376px] left-[67px]
+                                w-[37px] h-[98px]
+                                bg-orange-300 border border-orange-400
+                                rotate-[7deg]
+                                flex items-center justify-center"
+                        >
+                            <span class="text-stone-900 text-[10px] font-bold -rotate-90">
+                                Gazebo
+                            </span>
+                        </div>
+
+                        <!-- ======================================== -->
+                        <!-- KOLAM -->
+                        <!-- ======================================== -->
+
+                        <div
+                            class="absolute top-[380px] left-[98px]
+                                w-[79px] h-[106px]
+                                bg-blue-500 border-[7px] border-blue-500
+                                rotate-[7deg] shadow-md
+                                flex items-center justify-center"
+                        >
+                            <div
+                                class="w-full h-full
+                                    bg-sky-200 border border-sky-100
+                                    flex items-center justify-center overflow-hidden"
+                                style="
+                                    background-image:
+                                    repeating-radial-gradient(
+                                        circle at 20% 30%,
+                                        #bae6fd 0px,
+                                        #bae6fd 8px,
+                                        #7dd3fc 10px,
+                                        #7dd3fc 17px
+                                    );
+                                "
+                            >
+                                <span class="text-sky-950 font-black text-sm -rotate-90">
+                                    KOLAM
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- ======================================== -->
+                        <!-- RISA 1, RISA 2 DAN RISA 3 -->
+                        <!-- ======================================== -->
+
+                        <div class="absolute top-[421px] left-[188px] rotate-[30deg] flex">
+
+                            <button
+                                onclick="openRoomPreview(3)"
+                                class="w-[32px] h-[44px]
+                                    bg-orange-700 hover:bg-orange-600
+                                    border border-orange-500
+                                    text-white text-[9px] font-bold
+                                    flex items-center justify-center
+                                    transition active:scale-95"
+                            >
+                                <span class="-rotate-90 whitespace-nowrap">
+                                    Risa 3
+                                </span>
+                            </button>
+
+                            <button
+                                onclick="openRoomPreview(2)"
+                                class="w-[32px] h-[44px]
+                                    bg-orange-700 hover:bg-orange-600
+                                    border border-orange-500
+                                    text-white text-[9px] font-bold
+                                    flex items-center justify-center
+                                    transition active:scale-95"
+                            >
+                                <span class="-rotate-90 whitespace-nowrap">
+                                    Risa 2
+                                </span>
+                            </button>
+
+                            <button
+                                onclick="openRoomPreview(1)"
+                                class="w-[32px] h-[44px]
+                                    bg-orange-700 hover:bg-orange-600
+                                    border border-orange-500
+                                    text-white text-[9px] font-bold
+                                    flex items-center justify-center
+                                    transition active:scale-95"
+                            >
+                                <span class="-rotate-90 whitespace-nowrap">
+                                    Risa 1
+                                </span>
+                            </button>
+                        </div>
+
+                        <!-- ======================================== -->
+                        <!-- CAFE -->
+                        <!-- ======================================== -->
+
+                        <div
+                            class="absolute top-[485px] left-[89px]
+                                w-[81px] h-[58px]
+                                bg-orange-600 border border-orange-700
+                                rotate-[-43deg] shadow-md
+                                flex items-center justify-center"
+                        >
+                            <i class="fa-solid fa-mug-saucer text-orange-200 mr-1"></i>
+
+                            <span class="text-white text-[11px] font-bold">
+                                CAFE
+                            </span>
+                        </div>
+
+                        <div
+                            class="absolute top-[515px] left-[86px]
+                                w-[37px] h-[46px]
+                                bg-orange-400 rotate-[-43deg]"
+                        ></div>
+
+                        <!-- ======================================== -->
+                        <!-- STOR -->
+                        <!-- ======================================== -->
+
+                        <div
+                            class="absolute top-[478px] left-[195px]
+                                w-[45px] h-[45px]
+                                bg-orange-200 border border-orange-300
+                                rotate-[43deg]
+                                flex items-center justify-center"
+                        >
+                            <span class="-rotate-[43deg] text-[10px] font-bold text-stone-900">
+                                Stor
+                            </span>
+                        </div>
+
+                        <!-- Pokok kecil -->
+                        <div class="absolute top-[456px] left-[222px] text-2xl">
+                            🌳
+                        </div>
+
+                        <!-- ======================================== -->
+                        <!-- MADU KELULUT -->
+                        <!-- ======================================== -->
+
+                        <div
+                            class="absolute top-[536px] left-[143px]
+                                w-[72px] h-[72px]
+                                bg-emerald-300 border border-emerald-400
+                                rotate-[43deg]
+                                flex items-center justify-center"
+                        >
+                            <span class="-rotate-[43deg] text-[11px] leading-tight text-center font-bold text-emerald-950">
+                                Madu<br>Kelulut
+                            </span>
+                        </div>
+
+                        <!-- Bangunan bawah -->
+                        <div
+                            class="absolute top-[590px] left-[93px]
+                                w-[78px] h-[64px]
+                                bg-rose-300 border border-rose-400
+                                rotate-[-28deg]"
+                        ></div>
+
+                        <!-- ======================================== -->
+                        <!-- RISA 13 -->
+                        <!-- ======================================== -->
+
+                        <button
+                            onclick="openRoomPreview(13)"
+                            class="absolute top-[635px] left-[67px]
+                                w-[57px] h-[49px]
+                                bg-orange-700 hover:bg-orange-600
+                                border border-orange-500
+                                rotate-[-28deg]
+                                text-white text-[11px] font-bold
+                                flex flex-col items-center justify-center
+                                transition active:scale-95"
+                        >
+                            <span class="text-[8px] font-normal opacity-80">
+                                RISA
+                            </span>
+
+                            <span>
+                                13
+                            </span>
+                        </button>
+
+                        <!-- ======================================== -->
+                        <!-- GERBANG MASUK -->
+                        <!-- ======================================== -->
+
+                        <div class="absolute top-[560px] left-[15px] flex flex-col items-center">
+
+                            <div
+                                class="w-[22px] h-[47px]
+                                    rounded-full
+                                    bg-orange-500 border border-orange-600"
+                            ></div>
+
+                            <span
+                                class="absolute top-[8px] -left-[67px]
+                                    text-[10px] font-bold text-stone-800
+                                    -rotate-90 whitespace-nowrap"
+                            >
+                                Pintu Gerbang Masuk
+                            </span>
+                        </div>
+
+                        <!-- Pokok bawah -->
+                        <div class="absolute top-[527px] left-[12px] text-2xl">🌳</div>
+                        <div class="absolute top-[602px] left-[34px] text-3xl">🌳</div>
+
+                        <!-- ======================================== -->
+                        <!-- TAJUK PETA -->
+                        <!-- ======================================== -->
+
+                        <div class="absolute right-[16px] bottom-[68px] text-right text-stone-800">
+                            <p class="font-black text-lg leading-none">
+                                Map
+                            </p>
+
+                            <p class="font-black text-lg leading-tight">
+                                D’Risa Impiana
+                            </p>
+
+                            <p class="font-black text-lg leading-none">
+                                Resort
+                            </p>
+                        </div>
+
+                    </div>
                 </div>
-            </div>
 
-            <!-- ======================================== -->
-            <!-- RISA 4 DAN RISA 5 -->
-            <!-- ======================================== -->
+                <!-- ======================================== -->
+                <!-- PETUNJUK BILIK -->
+                <!-- ======================================== -->
 
-            <div class="absolute top-[286px] left-[158px] rotate-[31deg] space-y-[2px]">
+                <div class="bg-stone-900 border border-stone-800 rounded-xl p-4 space-y-3">
 
-                <button
-                    onclick="openRoomPreview(5)"
-                    class="w-[49px] h-[25px]
-                           bg-yellow-700 hover:bg-yellow-600
-                           border border-yellow-500
-                           text-white text-[9px] font-bold
-                           flex items-center justify-center
-                           transition active:scale-95"
-                >
-                    Risa 5
-                </button>
+                    <h3 class="text-xs font-bold text-stone-400 uppercase tracking-widest flex items-center gap-2">
+                        <i class="fa-solid fa-list text-amber-500"></i>
+                        Petunjuk Bilik
+                    </h3>
 
-                <button
-                    onclick="openRoomPreview(4)"
-                    class="w-[49px] h-[25px]
-                           bg-yellow-700 hover:bg-yellow-600
-                           border border-yellow-500
-                           text-white text-[9px] font-bold
-                           flex items-center justify-center
-                           transition active:scale-95"
-                >
-                    Risa 4
-                </button>
-            </div>
+                    <div class="grid grid-cols-1 gap-2 text-[11px] text-stone-300">
 
-            <!-- Bangunan kecil atas kanan -->
-            <div
-                class="absolute top-[171px] right-[34px]
-                       w-[45px] h-[45px]
-                       bg-lime-500 border border-lime-600
-                       rotate-[25deg]"
-            ></div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-4 h-3 bg-orange-700 border border-orange-500 rounded-sm"></span>
 
-            <!-- ======================================== -->
-            <!-- POKOK BAHAGIAN ATAS -->
-            <!-- ======================================== -->
+                            <span>
+                                RM160 — Family, Twin atau Deluxe
+                            </span>
+                        </div>
 
-            <div class="absolute top-[198px] right-[79px] text-2xl">🌳</div>
-            <div class="absolute top-[227px] right-[85px] text-2xl">🌳</div>
-            <div class="absolute top-[256px] right-[91px] text-2xl">🌳</div>
-            <div class="absolute top-[277px] left-[70px] text-2xl">🌳</div>
-            <div class="absolute top-[254px] left-[188px] text-2xl">🌳</div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-4 h-3 bg-amber-700 border border-amber-500 rounded-sm"></span>
 
-            <!-- ======================================== -->
-            <!-- RISA 11 DAN RISA 12 -->
-            <!-- ======================================== -->
+                            <span>
+                                RM200 — Bilik Deluxe Luas
+                            </span>
+                        </div>
 
-            <div class="absolute top-[271px] right-[34px] rotate-[25deg] space-y-[2px]">
+                        <div class="flex items-center gap-2">
+                            <span class="w-4 h-3 bg-yellow-700 border border-yellow-500 rounded-sm"></span>
 
-                <button
-                    onclick="openRoomPreview(11)"
-                    class="w-[58px] h-[32px]
-                           bg-orange-700 hover:bg-orange-600
-                           border border-orange-500
-                           text-white text-[10px] font-bold
-                           flex items-center justify-center
-                           transition active:scale-95"
-                >
-                    Risa 11
-                </button>
+                            <span>
+                                RM100 — Bilik Standard
+                            </span>
+                        </div>
 
-                <button
-                    onclick="openRoomPreview(12)"
-                    class="w-[58px] h-[32px]
-                           bg-orange-700 hover:bg-orange-600
-                           border border-orange-500
-                           text-white text-[10px] font-bold
-                           flex items-center justify-center
-                           transition active:scale-95"
-                >
-                    Risa 12
-                </button>
-            </div>
-
-            <!-- ======================================== -->
-            <!-- TANDAS -->
-            <!-- ======================================== -->
-
-            <div
-                class="absolute top-[338px] right-[47px]
-                       w-[49px] h-[63px]
-                       bg-stone-600 border border-stone-500
-                       rotate-[25deg]
-                       flex items-center justify-center"
-            >
-                <span class="text-white text-[10px] font-bold -rotate-90">
-                    Tandas
-                </span>
-            </div>
-
-            <!-- ======================================== -->
-            <!-- SURAU -->
-            <!-- ======================================== -->
-
-            <div
-                class="absolute top-[329px] left-[98px]
-                       w-[80px] h-[53px]
-                       bg-emerald-700 border border-emerald-800
-                       rotate-[7deg] shadow-md
-                       flex items-center justify-center"
-            >
-                <i class="fa-solid fa-mosque text-emerald-200 mr-1"></i>
-
-                <span class="text-white font-black text-[12px]">
-                    SURAU
-                </span>
-            </div>
-
-            <!-- ======================================== -->
-            <!-- HALAMAN RUMPUT -->
-            <!-- ======================================== -->
-
-            <div
-                class="absolute top-[359px] left-[167px]
-                       w-[119px] h-[63px]
-                       bg-emerald-200/85 border border-emerald-300
-                       rotate-[27deg]
-                       flex items-center justify-center"
-            >
-                <span class="text-emerald-950 text-[12px] font-black text-center">
-                    Halaman<br>Rumput
-                </span>
-            </div>
-
-            <!-- ======================================== -->
-            <!-- POKOK SEBELAH KIRI -->
-            <!-- ======================================== -->
-
-            <div class="absolute top-[245px] left-[20px] text-3xl">🌳</div>
-            <div class="absolute top-[285px] left-[20px] text-3xl">🌳</div>
-            <div class="absolute top-[325px] left-[20px] text-3xl">🌳</div>
-
-            <!-- ======================================== -->
-            <!-- GAZEBO -->
-            <!-- ======================================== -->
-
-            <div
-                class="absolute top-[376px] left-[67px]
-                       w-[37px] h-[98px]
-                       bg-orange-300 border border-orange-400
-                       rotate-[7deg]
-                       flex items-center justify-center"
-            >
-                <span class="text-stone-900 text-[10px] font-bold -rotate-90">
-                    Gazebo
-                </span>
-            </div>
-
-            <!-- ======================================== -->
-            <!-- KOLAM -->
-            <!-- ======================================== -->
-
-            <div
-                class="absolute top-[380px] left-[98px]
-                       w-[79px] h-[106px]
-                       bg-blue-500 border-[7px] border-blue-500
-                       rotate-[7deg] shadow-md
-                       flex items-center justify-center"
-            >
-                <div
-                    class="w-full h-full
-                           bg-sky-200 border border-sky-100
-                           flex items-center justify-center overflow-hidden"
-                    style="
-                        background-image:
-                        repeating-radial-gradient(
-                            circle at 20% 30%,
-                            #bae6fd 0px,
-                            #bae6fd 8px,
-                            #7dd3fc 10px,
-                            #7dd3fc 17px
-                        );
-                    "
-                >
-                    <span class="text-sky-950 font-black text-sm -rotate-90">
-                        KOLAM
-                    </span>
+                    </div>
                 </div>
-            </div>
 
-            <!-- ======================================== -->
-            <!-- RISA 1, RISA 2 DAN RISA 3 -->
-            <!-- ======================================== -->
+                <!-- ======================================== -->
+                <!-- INFO KAWASAN RESORT -->
+                <!-- ======================================== -->
 
-            <div class="absolute top-[421px] left-[188px] rotate-[30deg] flex">
+                <div class="bg-stone-900 p-4 rounded-xl border border-stone-800 space-y-2">
 
-                <button
-                    onclick="openRoomPreview(3)"
-                    class="w-[32px] h-[44px]
-                           bg-orange-700 hover:bg-orange-600
-                           border border-orange-500
-                           text-white text-[9px] font-bold
-                           flex items-center justify-center
-                           transition active:scale-95"
-                >
-                    <span class="-rotate-90 whitespace-nowrap">
-                        Risa 3
-                    </span>
-                </button>
+                    <h3 class="text-xs font-bold text-stone-400 uppercase tracking-widest flex items-center gap-2">
+                        <i class="fa-solid fa-circle-info text-amber-500"></i>
+                        Info Kawasan Resort
+                    </h3>
 
-                <button
-                    onclick="openRoomPreview(2)"
-                    class="w-[32px] h-[44px]
-                           bg-orange-700 hover:bg-orange-600
-                           border border-orange-500
-                           text-white text-[9px] font-bold
-                           flex items-center justify-center
-                           transition active:scale-95"
-                >
-                    <span class="-rotate-90 whitespace-nowrap">
-                        Risa 2
-                    </span>
-                </button>
+                    <p class="text-xs text-stone-300 leading-relaxed">
+                        Susun atur D'Risa Impiana Resort merangkumi chalet,
+                        dorm, dewan, surau, kolam, gazebo, cafe, halaman rumput,
+                        Flying Fox dan kawasan Madu Kelulut. Ketik pada nombor bilik
+                        di dalam peta untuk melihat butiran bilik dan membuat tempahan.
+                    </p>
 
-                <button
-                    onclick="openRoomPreview(1)"
-                    class="w-[32px] h-[44px]
-                           bg-orange-700 hover:bg-orange-600
-                           border border-orange-500
-                           text-white text-[9px] font-bold
-                           flex items-center justify-center
-                           transition active:scale-95"
-                >
-                    <span class="-rotate-90 whitespace-nowrap">
-                        Risa 1
-                    </span>
-                </button>
-            </div>
+                </div>
 
-            <!-- ======================================== -->
-            <!-- CAFE -->
-            <!-- ======================================== -->
-
-            <div
-                class="absolute top-[485px] left-[89px]
-                       w-[81px] h-[58px]
-                       bg-orange-600 border border-orange-700
-                       rotate-[-43deg] shadow-md
-                       flex items-center justify-center"
-            >
-                <i class="fa-solid fa-mug-saucer text-orange-200 mr-1"></i>
-
-                <span class="text-white text-[11px] font-bold">
-                    CAFE
-                </span>
-            </div>
-
-            <div
-                class="absolute top-[515px] left-[86px]
-                       w-[37px] h-[46px]
-                       bg-orange-400 rotate-[-43deg]"
-            ></div>
-
-            <!-- ======================================== -->
-            <!-- STOR -->
-            <!-- ======================================== -->
-
-            <div
-                class="absolute top-[478px] left-[195px]
-                       w-[45px] h-[45px]
-                       bg-orange-200 border border-orange-300
-                       rotate-[43deg]
-                       flex items-center justify-center"
-            >
-                <span class="-rotate-[43deg] text-[10px] font-bold text-stone-900">
-                    Stor
-                </span>
-            </div>
-
-            <!-- Pokok kecil -->
-            <div class="absolute top-[456px] left-[222px] text-2xl">
-                🌳
-            </div>
-
-            <!-- ======================================== -->
-            <!-- MADU KELULUT -->
-            <!-- ======================================== -->
-
-            <div
-                class="absolute top-[536px] left-[143px]
-                       w-[72px] h-[72px]
-                       bg-emerald-300 border border-emerald-400
-                       rotate-[43deg]
-                       flex items-center justify-center"
-            >
-                <span class="-rotate-[43deg] text-[11px] leading-tight text-center font-bold text-emerald-950">
-                    Madu<br>Kelulut
-                </span>
-            </div>
-
-            <!-- Bangunan bawah -->
-            <div
-                class="absolute top-[590px] left-[93px]
-                       w-[78px] h-[64px]
-                       bg-rose-300 border border-rose-400
-                       rotate-[-28deg]"
-            ></div>
-
-            <!-- ======================================== -->
-            <!-- RISA 13 -->
-            <!-- ======================================== -->
-
-            <button
-                onclick="openRoomPreview(13)"
-                class="absolute top-[635px] left-[67px]
-                       w-[57px] h-[49px]
-                       bg-orange-700 hover:bg-orange-600
-                       border border-orange-500
-                       rotate-[-28deg]
-                       text-white text-[11px] font-bold
-                       flex flex-col items-center justify-center
-                       transition active:scale-95"
-            >
-                <span class="text-[8px] font-normal opacity-80">
-                    RISA
-                </span>
-
-                <span>
-                    13
-                </span>
-            </button>
-
-            <!-- ======================================== -->
-            <!-- GERBANG MASUK -->
-            <!-- ======================================== -->
-
-            <div class="absolute top-[560px] left-[15px] flex flex-col items-center">
-
-                <div
-                    class="w-[22px] h-[47px]
-                           rounded-full
-                           bg-orange-500 border border-orange-600"
-                ></div>
-
-                <span
-                    class="absolute top-[8px] -left-[67px]
-                           text-[10px] font-bold text-stone-800
-                           -rotate-90 whitespace-nowrap"
-                >
-                    Pintu Gerbang Masuk
-                </span>
-            </div>
-
-            <!-- Pokok bawah -->
-            <div class="absolute top-[527px] left-[12px] text-2xl">🌳</div>
-            <div class="absolute top-[602px] left-[34px] text-3xl">🌳</div>
-
-            <!-- ======================================== -->
-            <!-- TAJUK PETA -->
-            <!-- ======================================== -->
-
-            <div class="absolute right-[16px] bottom-[68px] text-right text-stone-800">
-                <p class="font-black text-lg leading-none">
-                    Map
-                </p>
-
-                <p class="font-black text-lg leading-tight">
-                    D’Risa Impiana
-                </p>
-
-                <p class="font-black text-lg leading-none">
-                    Resort
-                </p>
-            </div>
-
-        </div>
-    </div>
-
-    <!-- ======================================== -->
-    <!-- PETUNJUK BILIK -->
-    <!-- ======================================== -->
-
-    <div class="bg-stone-900 border border-stone-800 rounded-xl p-4 space-y-3">
-
-        <h3 class="text-xs font-bold text-stone-400 uppercase tracking-widest flex items-center gap-2">
-            <i class="fa-solid fa-list text-amber-500"></i>
-            Petunjuk Bilik
-        </h3>
-
-        <div class="grid grid-cols-1 gap-2 text-[11px] text-stone-300">
-
-            <div class="flex items-center gap-2">
-                <span class="w-4 h-3 bg-orange-700 border border-orange-500 rounded-sm"></span>
-
-                <span>
-                    RM160 — Family, Twin atau Deluxe
-                </span>
-            </div>
-
-            <div class="flex items-center gap-2">
-                <span class="w-4 h-3 bg-amber-700 border border-amber-500 rounded-sm"></span>
-
-                <span>
-                    RM200 — Bilik Deluxe Luas
-                </span>
-            </div>
-
-            <div class="flex items-center gap-2">
-                <span class="w-4 h-3 bg-yellow-700 border border-yellow-500 rounded-sm"></span>
-
-                <span>
-                    RM100 — Bilik Standard
-                </span>
-            </div>
-
-        </div>
-    </div>
-
-    <!-- ======================================== -->
-    <!-- INFO KAWASAN RESORT -->
-    <!-- ======================================== -->
-
-    <div class="bg-stone-900 p-4 rounded-xl border border-stone-800 space-y-2">
-
-        <h3 class="text-xs font-bold text-stone-400 uppercase tracking-widest flex items-center gap-2">
-            <i class="fa-solid fa-circle-info text-amber-500"></i>
-            Info Kawasan Resort
-        </h3>
-
-        <p class="text-xs text-stone-300 leading-relaxed">
-            Susun atur D'Risa Impiana Resort merangkumi chalet,
-            dorm, dewan, surau, kolam, gazebo, cafe, halaman rumput,
-            Flying Fox dan kawasan Madu Kelulut. Ketik pada nombor bilik
-            di dalam peta untuk melihat butiran bilik dan membuat tempahan.
-        </p>
-
-    </div>
-
-</section>
+            </section>
 
             <!-- PAGE 4: TEMPAHAN (BOOKING FORM) -->
             <section id="page-book" class="page-section p-4 space-y-4 hidden">

@@ -1,0 +1,44 @@
+{% extends "admin/base.html" %}
+{% block title %}Kalendar{% endblock %}
+{% block page_title %}Kalendar ketersediaan{% endblock %}
+{% block content %}
+<section class="calendar-toolbar">
+  <a class="button button-secondary" href="{{ url_for('admin.calendar', year=previous.year, month=previous.month) }}">← Bulan lalu</a>
+  <h2>{{ "%02d"|format(month) }}/{{ year }}</h2>
+  <a class="button button-secondary" href="{{ url_for('admin.calendar', year=next_month.year, month=next_month.month) }}">Bulan depan →</a>
+</section>
+<section class="admin-card calendar-card">
+  <div class="calendar-scroll">
+    <table class="availability-calendar">
+      <thead><tr><th class="sticky-col">Bilik</th>{% for day in days %}<th class="{% if day == today %}today{% endif %}">{{ day.day }}<small>{{ ['Isn','Sel','Rab','Kha','Jum','Sab','Aha'][day.weekday()] }}</small></th>{% endfor %}</tr></thead>
+      <tbody>
+      {% for row in rows %}
+        <tr>
+          <th class="sticky-col">{{ row.room.name }}<small>{{ row.room.room_type }}</small></th>
+          {% for cell in row.cells %}
+            <td class="cal-{{ cell.status|lower }}" title="{{ cell.label }}">
+              {% if cell.booking %}<a href="{{ url_for('admin.booking_detail', booking_id=cell.booking.id) }}">{{ cell.label[-4:] }}</a>{% else %}<span>{{ cell.status[0] }}</span>{% endif %}
+            </td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% if current_user.is_admin %}
+<details class="admin-card">
+  <summary><strong>Sekat bilik untuk maintenance</strong></summary>
+  <form method="post" id="block-form" class="inline-form" onsubmit="this.action='/admin/rooms/' + this.room_id.value + '/block'">
+    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+    <label>Bilik<select name="room_id" required>{% for room in rooms %}<option value="{{ room.id }}">{{ room.name }}</option>{% endfor %}</select></label>
+    <label>Mula<input type="date" name="start_date" required></label>
+    <label>Tamat<input type="date" name="end_date" required></label>
+    <label>Sebab<input name="reason" value="Maintenance"></label>
+    <button class="button button-primary" type="submit">Sekat tarikh</button>
+  </form>
+</details>
+{% endif %}
+<div class="legend"><span class="cal-available">A</span> Available <span class="cal-reserved">R</span> Reserved <span class="cal-maintenance">M</span> Maintenance</div>
+{% endblock %}
+

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Login Admin · DRIMS{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <span class="eyebrow">Owner & Reception</span>
+  <h1>Login Admin DRIMS</h1>
+  <p>Akses ini untuk operasi resort yang dibenarkan sahaja.</p>
+  <form method="post">
+    <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+    <input type="hidden" name="next" value="{{ request.args.get('next', '') }}">
+    <label>Nombor telefon<input type="tel" name="phone" autocomplete="username" required autofocus></label>
+    <label>PIN<input type="password" name="pin" inputmode="numeric" autocomplete="current-password" required></label>
+    <button class="button button-primary button-block" type="submit">Masuk Admin Panel</button>
+  </form>
+</section>
+{% endblock %}
+

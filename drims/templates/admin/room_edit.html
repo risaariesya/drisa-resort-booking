@@ -1,0 +1,53 @@
+{% extends "admin/base.html" %}
+{% block title %}Edit {{ room.name }}{% endblock %}
+{% block page_title %}Edit {{ room.name }}{% endblock %}
+{% block content %}
+<form method="post" class="admin-card form-card wide-form">
+  <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+  <div class="form-grid three">
+    <label>Nama bilik<input name="name" value="{{ room.name }}" required></label>
+    <label>Jenis bilik<input name="room_type" value="{{ room.room_type }}" required></label>
+    <label>Harga semalam (RM)<input type="number" step="0.01" min="0" name="nightly_rate" value="{{ '%.2f'|format(room.nightly_rate) }}" required></label>
+  </div>
+  <div class="form-grid three">
+    <label>Konfigurasi katil<input name="beds" value="{{ room.beds }}" required></label>
+    <label>Jenis tandas<input name="toilet_type" value="{{ room.toilet_type }}" required></label>
+    <label>Status operasi
+      <select name="status">
+        {% for value, label in room_status_labels.items() %}<option value="{{ value }}" {% if room.status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+    </label>
+  </div>
+  <div class="form-grid two">
+    <label>Maksimum dewasa<input type="number" min="1" name="max_adults" value="{{ room.max_adults }}" required></label>
+    <label>Maksimum kanak-kanak <small>(kosong jika belum ditentukan)</small><input type="number" min="0" name="max_children" value="{{ room.max_children if room.max_children is not none else '' }}"></label>
+  </div>
+  <label>Kelebihan <small>(pisahkan dengan koma)</small><input name="features" value="{{ room.features|join(', ') }}"></label>
+  <label>Deskripsi<textarea name="description" rows="3">{{ room.description or '' }}</textarea></label>
+  {% set images = {} %}
+  {% for image in room.images %}{% set _ = images.update({image.category: image.path}) %}{% endfor %}
+  <fieldset class="media-fields">
+    <legend>Laluan gambar bilik</legend>
+    <div class="form-grid two">
+      {% for category, label in [('front', 'Hadapan'), ('bed', 'Katil'), ('toilet', 'Tandas'), ('room', 'Ruang bilik')] %}
+        <label>{{ label }}
+          <input name="image_{{ category }}_path" value="{{ images.get(category, '/public/images/rooms/placeholder.svg') }}">
+          <small>/public/images/rooms/risa-{{ room.id }}-{{ category }}.jpg</small>
+        </label>
+      {% endfor %}
+    </div>
+  </fieldset>
+  <div class="form-grid two">
+    <label>Rujukan sumber<input name="source_reference" value="{{ room.source_reference or '' }}"></label>
+    <label class="check-label"><input type="checkbox" name="is_active" {% if room.is_active %}checked{% endif %}> Bilik aktif dan boleh ditempah</label>
+  </div>
+  <div class="conflict-box">
+    <label class="check-label"><input type="checkbox" name="data_conflict" {% if room.data_conflict %}checked{% endif %}> Tandakan data ini mempunyai konflik</label>
+    <label>Catatan konflik<textarea name="conflict_note" rows="4">{{ room.conflict_note or '' }}</textarea></label>
+  </div>
+  <div class="form-actions">
+    <a class="button button-secondary" href="{{ url_for('admin.rooms') }}">Batal</a>
+    <button class="button button-primary" type="submit">Simpan perubahan</button>
+  </div>
+</form>
+{% endblock %}

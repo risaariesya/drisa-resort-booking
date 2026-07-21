@@ -1,0 +1,89 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ booking.reference }}{% endblock %}
+{% block page_title %}Tempahan {{ booking.reference }}{% endblock %}
+{% block content %}
+<div class="detail-grid">
+  <section class="admin-card">
+    <div class="row-between"><span class="eyebrow">Maklumat tempahan</span><span class="status status-{{ booking.status|lower }}">{{ booking_status_labels[booking.status] }}</span></div>
+    <dl class="summary-list">
+      <div><dt>Pelanggan</dt><dd>{{ booking.guest_name }}<small>{{ booking.guest_phone }}{% if booking.guest_email %} · {{ booking.guest_email }}{% endif %}</small></dd></div>
+      <div><dt>Bilik</dt><dd>{{ booking.items[0].room_name_snapshot }}<small>{{ booking.items[0].nightly_rate_cents|money }} × {{ booking.items[0].nights }} malam</small></dd></div>
+      <div><dt>Tarikh</dt><dd>{{ booking.checkin_date|date_ms }} – {{ booking.checkout_date|date_ms }}</dd></div>
+      <div><dt>Tetamu</dt><dd>{{ booking.adults }} dewasa, {{ booking.children }} kanak-kanak</dd></div>
+      <div><dt>Pilihan bayaran</dt><dd>{{ 'Deposit ' ~ booking.deposit_percent_snapshot ~ '%' if booking.payment_option == 'DEPOSIT' else 'Bayaran penuh' }}</dd></div>
+      <div><dt>Jumlah</dt><dd><strong>{{ booking.total_cents|money }}</strong><small>Dibayar {{ booking.paid_cents|money }} · Baki {{ booking.balance_cents|money }}</small></dd></div>
+      <div><dt>Status bayaran</dt><dd>{{ payment_status_labels[booking.payment_status] }}</dd></div>
+      <div><dt>Polisi snapshot</dt><dd>{{ booking.policy_snapshot }}</dd></div>
+      <div><dt>Catatan</dt><dd>{{ booking.notes or '—' }}</dd></div>
+    </dl>
+  </section>
+
+  <section class="admin-card">
+    <span class="eyebrow">Tindakan operasi</span>
+    <h2>Kemas kini status</h2>
+    <form method="post" action="{{ url_for('admin.update_booking_status', booking_id=booking.id) }}">
+      <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+      <label>Status<select name="status">{% for status in statuses %}<option value="{{ status }}" {% if booking.status == status %}selected{% endif %}>{{ booking_status_labels[status] }}</option>{% endfor %}</select></label>
+      <label>Catatan<input name="note" placeholder="Sebab atau tindakan yang dibuat"></label>
+      <button class="button button-primary button-block" type="submit">Simpan status</button>
+    </form>
+    {% if booking.status == 'CONFIRMED' %}
+      <hr>
+      <form method="post" action="{{ url_for('admin.check_in', booking_id=booking.id) }}">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+        <label>Kod check-in<input name="checkin_code" autocomplete="off" required></label>
+        <button class="button button-primary button-block" type="submit">Sahkan check-in</button>
+      </form>
+    {% elif booking.status == 'CHECKED_IN' %}
+      <hr>
+      <form method="post" action="{{ url_for('admin.check_out', booking_id=booking.id) }}">
+        <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+        <button class="button button-primary button-block" type="submit">Sahkan check-out</button>
+      </form>
+    {% elif booking.status == 'CHECKED_OUT' %}
+      {% for stay in booking.stays %}
+        {% if stay.cleaning_task and stay.cleaning_task.status in ['PENDING', 'IN_PROGRESS'] %}
+          <hr>
+          <form method="post" action="{{ url_for('admin.cleaning_complete', task_id=stay.cleaning_task.id) }}">
+            <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+            <label>Catatan cleaning<input name="notes"></label>
+            <button class="button button-primary button-block" type="submit">Tandakan cleaning selesai</button>
+          </form>
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  </section>
+</div>
+
+<div class="detail-grid">
+  <section class="admin-card">
+    <span class="eyebrow">Bayaran manual</span>
+    <h2>Rekod bayaran</h2>
+    <form method="post" action="{{ url_for('admin.add_payment', booking_id=booking.id) }}">
+      <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+      <div class="form-grid two">
+        <label>Jumlah (RM)<input type="number" name="amount" step="0.01" min="0.01" required></label>
+        <label>Kaedah<select name="method"><option value="BANK_TRANSFER">Bank transfer</option><option value="CASH">Tunai</option><option value="CARD_MANUAL">Kad/manual</option><option value="OTHER">Lain-lain</option></select></label>
+      </div>
+      <label>Jenis transaksi<select name="transaction_type"><option value="PAYMENT">Bayaran</option><option value="REFUND">Refund</option><option value="ADJUSTMENT">Pembetulan kredit</option></select></label>
+      <label>Rujukan transaksi<input name="reference"></label>
+      <label>Catatan<input name="notes"></label>
+      <button class="button button-primary" type="submit">Tambah bayaran</button>
+    </form>
+    <div class="payment-list">
+      {% for payment in booking.payments %}
+        <div><strong>{{ payment.amount_cents|money }}</strong><span>{{ payment.transaction_type }} · {{ payment.method }} · {{ payment.received_at|datetime_ms }}</span><small>{{ payment.reference or 'Tiada rujukan' }}</small></div>
+      {% else %}<p class="empty">Belum ada bayaran direkod.</p>{% endfor %}
+    </div>
+  </section>
+  <section class="admin-card">
+    <span class="eyebrow">Jejak audit</span>
+    <h2>Sejarah status</h2>
+    <ol class="timeline">
+      {% for item in booking.status_history|reverse %}
+        <li><strong>{{ booking_status_labels[item.to_status] }}</strong><span>{{ item.changed_at|datetime_ms }}</span><p>{{ item.note or 'Status dikemas kini.' }}</p></li>
+      {% endfor %}
+    </ol>
+  </section>
+</div>
+{% endblock %}

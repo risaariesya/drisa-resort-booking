@@ -1,0 +1,45 @@
+{% extends "admin/base.html" %}
+{% block title %}Settings{% endblock %}
+{% block page_title %}Tetapan sistem{% endblock %}
+{% block content %}
+<form method="post" class="settings-layout">
+  <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+  <section class="admin-card">
+    <span class="eyebrow">Resort, Booking & Contact</span><h2>Tempahan pelanggan</h2>
+    <label>Nama resort<input name="resort_name" value="{{ values['resort.name'] }}"></label>
+    <label>Peratus deposit<input type="number" name="deposit_percent" min="0" max="100" value="{{ values['booking.deposit_percent'] }}"></label>
+    <label>Tempoh cleaning selepas check-out
+      <select name="cleaning_duration">
+        {% for duration, label in [('6', '6 jam'), ('12', '12 jam'), ('24', '24 jam'), ('48', '48 jam'), ('MANUAL', 'Manual')] %}
+          <option value="{{ duration }}" {% if values['operations.cleaning_duration'] == duration %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Nombor WhatsApp rasmi<input name="whatsapp" value="{{ values['contact.whatsapp'] }}"></label>
+    <label>Imej hero / laman utama<input name="hero_image" value="{{ values['website.hero_image'] }}"><small>Laluan boleh menunjuk ke /public/images/gallery/...</small></label>
+    <label>Imej peta resort<input name="map_image" value="{{ values['website.map_image'] }}"><small>Laluan di /public/images/facilities/...</small></label>
+    <label>Imej kemudahan utama<input name="facilities_image" value="{{ values['website.facilities_image'] }}"><small>Laluan di /public/images/facilities/...</small></label>
+    <p class="info-box">Payment Provider: <strong>MANUAL</strong>. Gateway dalam talian dinyahaktifkan untuk versi pertama.</p>
+  </section>
+
+  <section class="admin-card">
+    <span class="eyebrow">Fasa akan datang</span><h2>Integrasi dan kandungan</h2>
+    <p class="info-box">Google Drive, payment gateway, FAQ, announcement dan gallery CRUD ditangguhkan mengikut skop Fasa 2.</p>
+  </section>
+
+  <section class="admin-card">
+    <span class="eyebrow">Security</span><h2>E-mel reset PIN</h2>
+    <label class="check-label"><input type="checkbox" name="smtp_enabled" {% if values['security.smtp_enabled'] %}checked{% endif %}> Aktifkan penghantaran e-mel SMTP</label>
+    <div class="form-grid two">
+      <label>SMTP host<input name="smtp_host" value="{{ values['security.smtp_host'] }}"></label>
+      <label>SMTP port<input type="number" name="smtp_port" value="{{ values['security.smtp_port'] }}"></label>
+      <label>Username<input name="smtp_username" value="{{ values['security.smtp_username'] }}"></label>
+      <label>From e-mail<input type="email" name="smtp_from" value="{{ values['security.smtp_from'] }}"></label>
+    </div>
+    <label>Password SMTP<input type="password" name="smtp_password" placeholder="{{ 'Telah dikonfigurasi' if values.smtp_password_configured else 'Belum dikonfigurasi' }}"><small>Kosongkan untuk mengekalkan password semasa.</small></label>
+    <label class="check-label"><input type="checkbox" name="smtp_tls" {% if values['security.smtp_tls'] %}checked{% endif %}> Gunakan TLS</label>
+    <p class="info-box">Jika SMTP tidak aktif atau pelanggan tiada e-mel, Owner boleh melakukan reset manual dari halaman Pengguna.</p>
+  </section>
+  <div class="settings-save"><button class="button button-primary" type="submit">Simpan semua tetapan</button></div>
+</form>
+{% endblock %}

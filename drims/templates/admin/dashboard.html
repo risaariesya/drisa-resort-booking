@@ -1,0 +1,34 @@
+{% extends "admin/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Ringkasan operasi{% endblock %}
+{% block content %}
+<section class="metric-grid">
+  <article><span>Bilik aktif</span><strong>{{ counts.rooms }}</strong><small>inventori resort</small></article>
+  <article><span>Perlu tindakan</span><strong>{{ counts.pending }}</strong><small>tempahan menunggu</small></article>
+  <article><span>Ketibaan hari ini</span><strong>{{ counts.arrivals }}</strong><small>{{ today|date_ms }}</small></article>
+  <article><span>Keluar hari ini</span><strong>{{ counts.departures }}</strong><small>{{ today|date_ms }}</small></article>
+</section>
+
+<section class="admin-card">
+  <div class="section-heading"><div><span class="eyebrow">Terkini</span><h2>Tempahan terbaharu</h2></div><a href="{{ url_for('admin.bookings') }}">Lihat semua →</a></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Rujukan</th><th>Pelanggan</th><th>Tarikh</th><th>Status</th><th>Jumlah</th></tr></thead>
+      <tbody>
+      {% for booking in recent_bookings %}
+        <tr>
+          <td><a href="{{ url_for('admin.booking_detail', booking_id=booking.id) }}"><strong>{{ booking.reference }}</strong></a></td>
+          <td>{{ booking.guest_name }}<small>{{ booking.guest_phone }}</small></td>
+          <td>{{ booking.checkin_date|date_ms }}<small>{{ booking.items[0].room_name_snapshot }}</small></td>
+          <td><span class="status status-{{ booking.status|lower }}">{{ booking_status_labels[booking.status] }}</span></td>
+          <td>{{ booking.total_cents|money }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5" class="empty">Belum ada tempahan.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
